@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://scitech-hub.github.io/Dar-Al-Kham-Quran-Al-Kareem/sitemap.xml

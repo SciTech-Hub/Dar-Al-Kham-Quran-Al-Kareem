@@ -6,6 +6,22 @@
 <title>دار خادم القرآن الكريم | أخميم</title>
 <meta name="description" content="دار خادم القرآن الكريم بأخميم: تحفيظ القرآن الكريم وتعليم العلوم الشرعية. حلقات للأطفال، ومقرأة إلكترونية، وإقراء خاص للكبيرات، ودورات لإعداد المعلمات.">
 <link rel="icon" href="logo.webp">
+<meta name="theme-color" content="#124a34">
+<link rel="canonical" href="https://scitech-hub.github.io/Dar-Al-Kham-Quran-Al-Kareem/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:site_name" content="دار خادم القرآن الكريم">
+<meta property="og:title" content="دار خادم القرآن الكريم | أخميم">
+<meta property="og:description" content="حلقات لتحفيظ القرآن الكريم وتعليم العلوم الشرعية للبراعم والأطفال والزهرات والنساء في أخميم، ومقرأة إلكترونية، ودورات لإعداد المعلمات.">
+<meta property="og:url" content="https://scitech-hub.github.io/Dar-Al-Kham-Quran-Al-Kareem/">
+<meta property="og:image" content="https://scitech-hub.github.io/Dar-Al-Kham-Quran-Al-Kareem/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://scitech-hub.github.io/Dar-Al-Kham-Quran-Al-Kareem/og-image.jpg">
+<link rel="apple-touch-icon" href="logo.webp">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"EducationalOrganization","name":"دار خادم القرآن الكريم","alternateName":"Dar Khadim Al-Quran Al-Kareem","url":"https://scitech-hub.github.io/Dar-Al-Kham-Quran-Al-Kareem/","logo":"https://scitech-hub.github.io/Dar-Al-Kham-Quran-Al-Kareem/logo.webp","image":"https://scitech-hub.github.io/Dar-Al-Kham-Quran-Al-Kareem/og-image.jpg","description":"تحفيظ القرآن الكريم وتعليم العلوم الشرعية في أخميم","telephone":"+201060423890","address":{"@type":"PostalAddress","addressLocality":"أخميم","addressRegion":"سوهاج","addressCountry":"EG"},"sameAs":["https://www.facebook.com/share/1cbTjfFqDb/","https://t.me/+i7IzTL-LwtNmMTc0"]}</script>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -277,6 +293,9 @@ footer .social a{background:transparent;border-color:rgba(255,255,255,.35);color
   .brand b{font-size:1.2rem}
   .brand img{width:44px;height:44px}
 }
+.share-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;padding-top:18px;border-top:1px solid rgba(18,74,52,.15)}
+.share-btn{display:inline-flex;align-items:center;justify-content:center;padding:10px 18px;border-radius:999px;font:inherit;font-weight:700;font-size:.95rem;cursor:pointer;text-decoration:none;border:1.5px solid #124a34;color:#124a34;background:transparent}
+.share-btn.wa{background:#1f9d55;border-color:#1f9d55;color:#fff}
 </style>
 </head>
 <body>
@@ -732,7 +751,9 @@ footer .social a{background:transparent;border-color:rgba(255,255,255,.35);color
     if(!a){v.innerHTML='<p class="empty">المقال غير موجود.</p>';return;}
     document.title=a.title+' | دار خادم القرآن الكريم';
     var body=window.marked?DOMPurify.sanitize(marked.parse(a.body||'')):esc(a.body||'');
-    v.innerHTML='<time>'+esc(fmt(a.date))+'</time><h1>'+esc(a.title)+'</h1>'+(a.image?'<img class="cover" src="'+esc(a.image)+'" alt="">':'')+'<div class="body">'+body+'</div>';
+    v.innerHTML='<time>'+esc(fmt(a.date))+'</time><h1>'+esc(a.title)+'</h1>'+(a.image?'<img class="cover" src="'+esc(a.image)+'" alt="">':'')+'<div class="body">'+body+'</div>'
+      +'<div class="share-row"><a class="share-btn wa" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(a.title+' — دار خادم القرآن الكريم\n'+location.href)+'">مشاركة على واتساب</a>'
+      +'<button type="button" class="share-btn copy" onclick="navigator.clipboard&&navigator.clipboard.writeText(location.href).then(function(){this.textContent=\'تم نسخ الرابط ✓\'}.bind(this))">نسخ رابط المقال</button></div>';
   }
 
   /* الألبوم */
