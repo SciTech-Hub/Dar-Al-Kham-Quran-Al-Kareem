@@ -120,7 +120,7 @@ section{padding:4.5rem 0}
 .hero .slogan{font-family:var(--head);font-size:1.5rem;color:var(--gold);margin-top:.4rem}
 .hero p.lead{margin-top:1.1rem;font-size:1.15rem}
 .actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem}
-.hero-logo{justify-self:center;width:min(360px,80vw);filter:drop-shadow(0 18px 30px rgba(15,63,42,.18))}
+.hero-logo{justify-self:center;width:min(300px,70vw);height:auto;aspect-ratio:1;filter:drop-shadow(0 18px 30px rgba(15,63,42,.18))}
 @media (prefers-reduced-motion:no-preference){
   .hero-logo{animation:arrive 1s ease both}
   @keyframes arrive{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
@@ -268,6 +268,7 @@ footer p{opacity:.85}
 .foot .brand b,.foot .brand small{color:var(--on-green)}
 footer .social a{background:transparent;border-color:rgba(255,255,255,.35);color:var(--on-green)}
 .copy{margin-top:2rem;padding-top:1.25rem;border-top:1px solid rgba(255,255,255,.2);text-align:center;font-size:.9rem}
+.copy .visits{display:block;margin-top:.4rem;opacity:.8;font-size:.85rem}
 
 /* زر واتساب العائم */
 .wa-float{position:fixed;inset-inline-start:1.25rem;bottom:calc(1.25rem + env(safe-area-inset-bottom,0px));z-index:60;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#1FA855;color:#fff;box-shadow:0 8px 22px rgba(0,0,0,.2)}
@@ -280,7 +281,7 @@ footer .social a{background:transparent;border-color:rgba(255,255,255,.35);color
   .menu.open{display:flex}
   .menu a{padding:.7rem 1rem}
   .hero-grid,.split{grid-template-columns:1fr;gap:2rem}
-  .hero-logo{order:-1;width:min(240px,64vw)}
+  .hero-logo{order:-1;width:min(168px,44vw);margin-bottom:-.5rem}
   .pillars,.contact-grid{grid-template-columns:1fr}
   .programs{grid-template-columns:1fr}
   .steps{grid-template-columns:1fr 1fr}
@@ -659,10 +660,6 @@ footer .social a{background:transparent;border-color:rgba(255,255,255,.35);color
           <li><a href="https://t.me/+i7IzTL-LwtNmMTc0" target="_blank" rel="noopener" aria-label="تليجرام"><svg><use href="#i-tg"/></svg></a></li>
           <li><a href="https://wa.me/201060423890" target="_blank" rel="noopener" aria-label="واتساب"><svg><use href="#i-wa"/></svg></a></li>
           <!-- ضع الرابط بدل # وستظهر الأيقونة تلقائيًّا -->
-          <li><a href="#" target="_blank" rel="noopener" aria-label="يوتيوب"><svg><use href="#i-yt"/></svg></a></li>
-          <li><a href="#" target="_blank" rel="noopener" aria-label="إنستغرام"><svg><use href="#i-ig"/></svg></a></li>
-          <li><a href="#" target="_blank" rel="noopener" aria-label="إكس"><svg><use href="#i-x"/></svg></a></li>
-          <li><a href="#" target="_blank" rel="noopener" aria-label="تيك توك"><svg><use href="#i-tt"/></svg></a></li>
         </ul>
       </div>
       <!-- مكان الخريطة: استبدل هذا الإطار بكود التضمين من خرائط جوجل (مشاركة ← تضمين خريطة) -->
@@ -689,7 +686,7 @@ footer .social a{background:transparent;border-color:rgba(255,255,255,.35);color
           <li><a href="#gallery">المعرض</a></li>
           <li><a href="#articles">المقالات</a></li>
           <li><a href="#contact">تواصل معنا</a></li>
-          <li><a href="https://uddat-albahith.pages.dev/resources.html#quran" target="_blank" rel="noopener">مقارئ قرآنية مجانية عن بُعد (للكبار)</a></li>
+          <li><a href="https://uddat-albahith.pages.dev/resources#quran" target="_blank" rel="noopener">مقارئ قرآنية مجانية عن بُعد (للكبار)</a></li>
         </ul>
       </div>
       <div>
@@ -698,14 +695,10 @@ footer .social a{background:transparent;border-color:rgba(255,255,255,.35);color
           <li><a href="https://www.facebook.com/share/1cbTjfFqDb/" target="_blank" rel="noopener" aria-label="فيسبوك"><svg><use href="#i-fb"/></svg></a></li>
           <li><a href="https://t.me/+i7IzTL-LwtNmMTc0" target="_blank" rel="noopener" aria-label="تليجرام"><svg><use href="#i-tg"/></svg></a></li>
           <li><a href="https://wa.me/201060423890" target="_blank" rel="noopener" aria-label="واتساب"><svg><use href="#i-wa"/></svg></a></li>
-          <li><a href="#" target="_blank" rel="noopener" aria-label="يوتيوب"><svg><use href="#i-yt"/></svg></a></li>
-          <li><a href="#" target="_blank" rel="noopener" aria-label="إنستغرام"><svg><use href="#i-ig"/></svg></a></li>
-          <li><a href="#" target="_blank" rel="noopener" aria-label="إكس"><svg><use href="#i-x"/></svg></a></li>
-          <li><a href="#" target="_blank" rel="noopener" aria-label="تيك توك"><svg><use href="#i-tt"/></svg></a></li>
         </ul>
       </div>
     </div>
-    <p class="copy">© 2026 دار خادم القرآن الكريم. «خيركم من تعلّم القرآن وعلّمه»</p>
+    <p class="copy">© 2026 دار خادم القرآن الكريم. «خيركم من تعلّم القرآن وعلّمه»<span class="visits" data-visits="dar" hidden></span></p>
   </div>
 </footer>
 
@@ -793,5 +786,6 @@ footer .social a{background:transparent;border-color:rgba(255,255,255,.35);color
   show();
 })();
 </script>
+<script src="https://uddat-albahith.pages.dev/visits.js" defer></script>
 </body>
 </html>
