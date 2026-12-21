@@ -1068,8 +1068,10 @@ var GUIDE_X=[
  {k:'x_owner',w:function(){return isOwner()},t:'للمالك: رفع إصدار جديد',d:'',s:['من محرر Apps Script: الصقي Code.gs وIndex.html الجديدين واحفظي.','نشر ← إدارة عمليات النشر ← تعديل ← «إصدار جديد» ← نشر.','اختاري الدالة upgradeSystem ثم «تشغيل» مرة واحدة: تعيد المهام التلقائية وتضيف الأعمدة والإعدادات الجديدة.','افتحي «فحص النظام» للتأكد أن لا شيء أحمر.']}
 ];
 /* الإصدار 40: رقم إصدار الواجهة؛ التطبيق السريع يقارنه برقم النظام فينبّه الإدارة إن كان أقدم */
-var UI_VER='43';
+var UI_VER='44';
 var WHATSNEW=[
+ [function(){return true},'☰ أزرار التصنيف فوق القوائم: فوق كل جدول طويل أزرار بأيقونات لأهم تصنيف فيه، على كل زر العدد والمجموع، وبضغطة يظهر ذلك التصنيف وحده. 📌 في «المصروفات»: 💼 أجور 12 · 6,250 — 🏠 إيجار 1 · 2,000. (المادة 130)'],
+ [function(){return isOwner()},'🔔 يصلك في «مراقب النظام» تنبيه بكل شراء من «المستلزمات»: الكمية وسعر الوحدة والإجمالي، والسعر المعتاد إن اختلف، والصندوق بعده حسب النظام. (المادة 130)'],
  [function(){return !isAdmin()},'🔁 المعلمة البديلة: إذا سجّلت السكرتارية أنكِ بديلة في حلقة ظهر لكِ تحضيرها خلال دقيقة أو اثنتين وأنتِ داخل النظام، مع تنبيه، بلا خروج ودخول. (المادة 129)'],
  [function(){return canMoney()},'✎ تصحيح سعر الشراء: «المستلزمات ← شراء ← مشتريات الشهر ← ✎ تصحيح السعر» إذا أخذ البائع غير السعر المكتوب (خصم مثلًا)، فيتعدّل المخزون والمصروف معًا ويُبلَّغ المالك. 📌 15 كراسة سُجّلت بـ6.5 والبائع أخذ 6.30: صحّحي إلى 6.30 فيصير المصروف 94.5. (المادة 129)'],
  [function(){return anyAtt()||isAdmin()},'📖 متابعة الحفظ بثلاثة مسارات: الجديد، والماضي القريب، والماضي البعيد — كلٌّ في خانته في ورد الحلقة، فتعرف الإدارة والأسرة أين الضعف. 📌 جديد «النبأ 1–16»، قريب «عمّ إلى النازعات»، بعيد «جزء تبارك». (المادة 128)'],
@@ -3843,6 +3845,7 @@ function stPeriod(p,f,t){var n=new Date(),d0=new Date(n.getFullYear(),n.getMonth
     case 'y0':return [new Date(n.getFullYear(),0,1).getTime(),new Date(n.getFullYear()+1,0,1).getTime()];
     case 'c':var a=f?new Date(f).getTime():-Infinity,b=t?new Date(t).getTime()+(String(t).length<=10?D:6e4):Infinity;return [a,b]}return null}
 function stTitle(t){var e=t.closest('.wrap')||t,n=e;for(var i=0;i<12&&n;i++){var p=n.previousElementSibling;while(p){if(/^H[1-4]$/.test(p.tagName)||p.tagName==='SUMMARY')return p.innerText.trim();var h=p.querySelector&&p.querySelector('h2,h3,b');if(h&&p.tagName!=='TABLE'&&p.innerText.length<90)return p.innerText.trim();p=p.previousElementSibling}n=n.parentElement}var h2=$('#app h2');return h2?h2.innerText.trim():'جدول'}
+function catIcon(k){var M=[[/أجر|أجور|راتب|رواتب|سلف/,'💼'],[/إيجار|ايجار/,'🏠'],[/مصاحف|أدوات|كتب|كراس|مستلزمات|مبيعات/,'📚'],[/كهرباء|مياه|إنترنت|انترنت/,'💡'],[/جوائز|هدايا|حفل/,'🎁'],[/ترخيص|رسوم/,'📄'],[/جمعية|ادخار/,'🏦'],[/صيانة|تصليح/,'🛠'],[/نظافة|منظفات/,'🧹'],[/ضيافة|طعام|مقصف/,'🍽'],[/تسوية/,'⚖'],[/باقة|مسابقة|إقراء/,'⭐'],[/تحويل/,'🏦'],[/نقد/,'💵'],[/إعفاء/,'🤝'],[/مؤجل/,'⏳'],[/مقدم/,'📅'],[/معتمد|تمت|مقبول|سُلِّم|مسدد|منتهية|نشط/,'✅'],[/ملغى|مرفوض|منسحب|موقوف/,'❌'],[/جديد|مسجل|ينتظر|مقترحة|معلق|لم يُسلَّم/,'🕒'],[/حاضر|^ح$/,'🟢'],[/غائب|^غ$/,'🔴'],[/عذر|^ع$/,'🟡'],[/أخرى/,'📌']];for(var i=0;i<M.length;i++)if(M[i][0].test(k))return M[i][1];return '▫️'}
 function tblFilters(root){if(S.boot&&S.boot.smartTbl===false)return;(root||document).querySelectorAll('#app table').forEach(function(t){try{smartTbl(t)}catch(e){console.error(e)}})}
 function smartTbl(t){if(t.dataset.flt||t.closest('.pfm,#pf,[data-notx],.no-smart'))return;var hr=t.rows[0];if(!hr||!hr.querySelector('th'))return;
   var head=stCells(hr),yr=new Date().getFullYear(),body=[].slice.call(t.rows,1).filter(function(r){return !r.querySelector('th')&&r.cells.length>=Math.min(2,head.length)});
@@ -3878,7 +3881,16 @@ function smartTbl(t){if(t.dataset.flt||t.closest('.pfm,#pf,[data-notx],.no-smart
   if(Q('.sp'))Q('.sp').onchange=function(){st.p=this.value;Q('.scr').style.display=st.p==='c'?'flex':'none';apply()};
   if(Q('.sf'))Q('.sf').onchange=function(){st.f=this.value;apply()};if(Q('.st2'))Q('.st2').onchange=function(){st.to=this.value;apply()};
   if(Q('.sfx'))Q('.sfx').onclick=function(){var c=Q('.scats');c.style.display=c.style.display==='none'?'flex':'none'};
-  [].slice.call(bar.querySelectorAll('.scats select')).forEach(function(s){s.onchange=function(){st.sel[+s.dataset.j]=s.value;apply()}});
+  [].slice.call(bar.querySelectorAll('.scats select')).forEach(function(s){s.onchange=function(){st.sel[+s.dataset.j]=s.value;apply();chipPaint()}});
+  /* الإصدار 44: أزرار التصنيف بأيقونات، على كل زر العدد والمجموع (المادة 130) */
+  var cj=-1,PREF=/الفئة|الحالة|النوع|الطريقة|طريقة الدفع|التصنيف|البند العام|المسمى|المستوى|المرحلة|النتيجة|القرار/;
+  if(!(S.boot&&S.boot.smartChips===false)){for(j=0;j<nc;j++)if(cats[j]&&cats[j].length<=9&&PREF.test(head[j])){cj=j;break}if(cj<0)for(j=0;j<nc;j++)if(cats[j]&&cats[j].length<=6){cj=j;break}}
+  var aj=-1;for(j=0;j<nc;j++)if(isNum[j]&&/المبلغ|الإجمالي|المدفوع|القيمة|الأجر|الصافي/.test(head[j])){aj=j;break}if(aj<0)for(j=0;j<nc;j++)if(isNum[j]){aj=j;break}
+  function chipPaint(){if(cj<0)return;[].slice.call(bar.querySelectorAll('.schip')).forEach(function(b){b.classList.toggle('on',(st.sel[cj]||'')===b.dataset.v)})}
+  if(cj>=0){var cc={},cs={};vals.forEach(function(v){var k=v[cj]||'—';cc[k]=(cc[k]||0)+1;if(aj>=0){var x=stNum(v[aj]);if(x!==null)cs[k]=(cs[k]||0)+x}});
+    var fmt=function(n){return (Math.round(n*100)/100).toLocaleString('en-US')},row=document.createElement('div');row.className='schips';row.style.cssText='display:flex;gap:.3rem;flex-wrap:wrap;margin-top:.35rem';
+    row.innerHTML='<button class="chip schip on" data-v="" style="margin:0;flex:none;width:auto;white-space:nowrap;font-size:.76rem;padding:.2rem .55rem">☰ الكل <b>'+body.length+'</b>'+(aj>=0?' · '+fmt(Object.keys(cs).reduce(function(a,k){return a+cs[k]},0)):'')+'</button>'+Object.keys(cc).sort(function(a,b){return cc[b]-cc[a]}).map(function(k){return '<button class="chip schip" data-v="'+esc(k)+'" style="margin:0;flex:none;width:auto;white-space:nowrap;font-size:.76rem;padding:.2rem .55rem" title="'+esc(head[cj])+': '+esc(k)+'">'+catIcon(k)+' '+esc(k)+' <b>'+cc[k]+'</b>'+(aj>=0&&cs[k]?' · '+fmt(cs[k]):'')+'</button>'}).join('');
+    bar.insertBefore(row,Q('.ssum'));[].slice.call(row.querySelectorAll('.schip')).forEach(function(b){b.onclick=function(){st.sel[cj]=b.dataset.v;var s0=bar.querySelector('.scats select[data-j="'+cj+'"]');if(s0)s0.value=b.dataset.v;apply();chipPaint()}})}
   [].slice.call(hr.cells).forEach(function(th,j){th.style.cursor='pointer';th.title='اضغطي للترتيب';th.addEventListener('click',function(){st.dir=st.sort===j?-st.dir:1;st.sort=j;
     var idx=body.map(function(r,i){return i});idx.sort(function(a,b){var x,y;if(j===dc){x=ts[a];y=ts[b]}else if(isNum[j]){x=stNum(vals[a][j]);y=stNum(vals[b][j])}else{x=vals[a][j];y=vals[b][j]}
       if(x===y)return 0;if(x===null||x===undefined||x==='')return 1;if(y===null||y===undefined||y==='')return -1;return (typeof x==='string'?x.localeCompare(y,'ar'):x-y)*st.dir});
