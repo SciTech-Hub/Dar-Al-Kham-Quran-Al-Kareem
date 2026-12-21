@@ -275,7 +275,25 @@ th[data-srt]:not([data-srt=""])::after{content:' ' attr(data-srt);font-size:.7em
    لا تُحفظ هنا أي بيانات للطلاب؛ البيانات في جدول الدار وحده. */
 var EXEC='https://script.google.com/macros/s/AKfycbxJ5RZ6JxcAOplRYYtbemvGg6_9vnzmoxra_8VOE5Gr_JuyYpeTXvHJFVMaH-SDRIbP4g/exec',FAST_UI=1;
 (function(){
-  function callApi(fn,args){return fetch(EXEC,{method:'POST',body:JSON.stringify({fn:fn,args:args}),redirect:'follow',cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json()})}
+  /* السرعة (الإصدار 39): كل طلب إلى Google يأخذ نحو 3 ثوانٍ مهما صغر، فـ:
+     1) الطلبات التي تخرج في اللحظة نفسها تُدمج في طلب واحد؛ 2) شاشة القراءة التي فُتحت قبل ثوانٍ تظهر فورًا من ذاكرة الصفحة (لا تُحفظ على الجهاز)،
+     وأي حفظ يمسح هذه الذاكرة. والإعدادان يأتيان من لوحة التحكم مع كل رد. */
+  var OPT={batch:true,memo:15},Q=[],QT=null,MEMO={},NOBATCH=false;
+  function post(body){return fetch(EXEC,{method:'POST',body:JSON.stringify(body),redirect:'follow',cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json()}).then(function(j){if(j&&j.opts)OPT=j.opts;return j})}
+  function isRead(fn){var W=window.WRITE_RE,SV=window.SAVE_FN||'';if(W&&W.test(fn))return false;if(SV.indexOf(' '+fn+' ')>=0)return false;
+    return !/Logout|Login|Public|Verify|Pledge|Sign|Submit|Act$|Set|Mark|Upd|Train|Export|Report|Send|Req|Decide|Save|Add|Del|Clear|Pay|Count|Move|Close|Open|Ack|Reply|Fix|Undo|Promote|Publish|Accept|Match|Paper|Bulk|Archive|Day/.test(fn)}
+  function flush(){QT=null;var q=Q;Q=[];if(!q.length)return;
+    if(q.length===1||NOBATCH||!OPT.batch){q.forEach(function(x){post({fn:x.fn,args:x.args}).then(x.res,x.rej)});return}
+    post({batch:q.map(function(x){return{fn:x.fn,args:x.args}})}).then(function(j){
+      if(!j||!Array.isArray(j.batch)){NOBATCH=true;q.forEach(function(x){post({fn:x.fn,args:x.args}).then(x.res,x.rej)});return}
+      q.forEach(function(x,i){x.res(j.batch[i]||{ok:false,error:'حدث خطأ'})})},function(e){q.forEach(function(x){x.rej(e)})})}
+  function callApi(fn,args){var rd=isRead(fn),key=rd?fn+'|'+JSON.stringify(args):'',now=Date.now();
+    if(!rd)MEMO={};
+    else if(!(fn==='apiBoot'&&args[1])&&OPT.memo&&MEMO[key]&&now-MEMO[key].t<OPT.memo*1000)return Promise.resolve(MEMO[key].j);
+    return new Promise(function(res,rej){
+      var done=function(j){if(rd&&j&&j.ok&&OPT.memo)MEMO[key]={t:Date.now(),j:j};res(j)};
+      if(!rd){post({fn:fn,args:args}).then(done,rej);return}
+      Q.push({fn:fn,args:args,res:done,rej:rej});if(!QT)QT=setTimeout(flush,25)})}
   function runner(ok,fail){return new Proxy({},{get:function(t,k){
     if(k==='withSuccessHandler')return function(h){return runner(h,fail)};
     if(k==='withFailureHandler')return function(h){return runner(ok,h)};
@@ -504,7 +522,7 @@ function login(){$('#nav').style.display='none';$('#bellBtn').style.display='non
       '<label class="chk"><input type="checkbox" id="lr" checked> تذكّريني على هذا الجوال</label>'+
       '<button class="btn wide" id="lb">'+I('key')+' دخول</button><p class="help" style="margin-top:.7rem">إن نسيتِ الرمز فاطلبيه من الإدارة.</p></div>');
     $('#lb').onclick=function(){var n=$('#ln').value,p=$('#lp').value;if(!n||!p)return toast('اختاري الاسم واكتبي الرمز');
-      api('apiLogin',n,p,$('#lr').checked).then(function(r){S.token=r.token;S.me=r.me;store('dk_token',r.token);store('dk_last',n);start()})};
+      api('apiLogin',n,p,$('#lr').checked,typeof FAST_UI!=='undefined'?1:0).then(function(r){S.token=r.token;S.me=r.me;store('dk_token',r.token);store('dk_last',n);if(r.boot){setBoot(r.boot);start('have')}else start()})};
     $('#lp').onkeydown=function(e){if(e.key==='Enter')$('#lb').click()};
   });
 }
@@ -513,6 +531,7 @@ function logoutAsk(){if(!S.token||!canMoney()||isAdmin())return logout();api('ap
    [{label:'تسجيل الجرد ثم خروج',fn:function(){var v=$('#lo_a').value;if(v===''){setTimeout(function(){toast('اكتبي المبلغ المعدود')},0);return}api('apiCashCount',S.token,v,'جرد قبل الخروج').then(function(){toast('سُجّل الجرد ✓');setTimeout(logout,700)})}},{label:'خروج بلا جرد',cls:'out',fn:function(){logout()}},{label:'رجوع',cls:'light'}])}).catch(function(){logout()})}
 function logout(silent){if(S.token&&!silent)google.script.run.apiLogout(S.token);S.token=null;S.me=null;S.boot=null;S.cm={};store('dk_token',null);store('dk_boot',null);login()}
 function start(cached){obLoad();obBadge();drawNav();try{trainBanner()}catch(e){}document.body.classList.add('authed');['bellBtn','refBtn','menuBtn','srchBtn','hlpBtn'].forEach(function(id){$('#'+id).style.display='flex'});
+  if(cached==='have'){bell();go('home');obSend();return}
   if(cached){bell();go('home');/* يفتح فورًا من آخر نسخة محفوظة، ثم يتحدث في الخلفية */
     bg('apiBoot',S.token).then(function(b){setBoot(b);obSend();if(S.cur&&['home','circles','records','more','alerts'].indexOf(S.cur.n)>=0&&!document.querySelector('input:focus,textarea:focus'))SCREENS[S.cur.n].apply(null,S.cur.a||[])},
       function(e){if(/الجلسة|موقوف/.test((e&&e.message)||''))logout(true)});return}
@@ -1003,7 +1022,7 @@ var GUIDE={
    if(S.an&&S.an.canApprove||isAdmin())a.push('من يعتمد: اقرئي المسودة، وعدّلي النص إن لزم، ثم «اعتماد». أو «إلغاء» إن لم يُرد.');
    if(canMoney())a.push('السكرتارية: الإعلان المعتمد يظهر لكِ تنبيهًا. اضغطي «إرسال عبر واتساب» واختاري مجموعة أولياء الأمور، أو «نسخ النص» ثم «فتح المجموعة» والصقي. ثم اضغطي «✓ أُرسل».');
    a.push('الإعلان المعتمد يظهر أيضًا أعلى صفحة متابعة كل ولي أمر لمدة 30 يومًا.');return a},n:['لا يُرسل إعلان قبل اعتماده، ولا يُرسله النظام وحده: السكرتارية تضغط الإرسال وتختار المجموعة.','تعديل نص إعلان يُحفظ له وحده. ولتُكتب الإعلانات القادمة بنصكِ اضغطي «جعله قالبًا للشهور القادمة».','الإعلان عام: لا أسماء أطفال ولا مبالغ أسر ولا ظروف.'],o:['روابط المجموعات، ومن يعتمد، وأنواع الإعلانات الآلية، وظهورها في صفحة ولي الأمر: «لوحة التحكم ← الإعدادات العامة». ونصوص الإعلانات الآلية: «لوحة التحكم ← الرسائل».']},
- settings:{t:'لوحة التحكم والإعدادات',d:'التحكم في كل شيء بلا برمجة: المستخدمون، والحلقات، والصلاحيات، والأسعار، والرسائل، والإعدادات العامة.',s:['المستخدمون: إضافة موظفة، ورمزها، وحلقاتها، وأجرها، وفرعها.','الحلقات: الاسم والمعلمة والأيام والوقت والغرفة والسعة والنظام والفرع، و«طريقة الحضور» (حضوري، عن بعد، مرنة، مدمجة بأيامها — المادة 119).','المسميات والصلاحيات: ماذا ترى كل وظيفة وماذا تفعل. و«فحص صلاحية» يريكِ النظام بعين أي موظفة.','الأسعار، ومعايير الاختبار، والرسائل، وسلّم الترقي، وحقول الطالب، والقوائم، والكفالات.','الإعدادات العامة: كل البنود القابلة للتعديل، وبجانب كل بند شرحه.'],n:['كل تغيير يُطبَّق فورًا ويُسجَّل باسمكِ.']},
+ settings:{t:'لوحة التحكم والإعدادات',d:'التحكم في كل شيء بلا برمجة: المستخدمون، والحلقات، والصلاحيات، والأسعار، والرسائل، والإعدادات العامة.',s:['السرعة والتطبيق: «الواجهة السريعة» و«دمج الطلبات» و«الذاكرة القصيرة (ثانية)» — 📌 لو اشتكت موظفة من بيانات قديمة فاجعلي الذاكرة 0.','المستخدمون: إضافة موظفة، ورمزها، وحلقاتها، وأجرها، وفرعها.','الحلقات: الاسم والمعلمة والأيام والوقت والغرفة والسعة والنظام والفرع، و«طريقة الحضور» (حضوري، عن بعد، مرنة، مدمجة بأيامها — المادة 119).','المسميات والصلاحيات: ماذا ترى كل وظيفة وماذا تفعل. و«فحص صلاحية» يريكِ النظام بعين أي موظفة.','الأسعار، ومعايير الاختبار، والرسائل، وسلّم الترقي، وحقول الطالب، والقوائم، والكفالات.','الإعدادات العامة: كل البنود القابلة للتعديل، وبجانب كل بند شرحه.'],n:['كل تغيير يُطبَّق فورًا ويُسجَّل باسمكِ.']},
  insights:{t:'لوحة القرار وخارطة العمل',d:'مؤشرات الدار واتجاهها، واقتراحات مرتبة، وجاهزية التوسع.',s:['اقرئي المؤشرين: الجودة والطلب.','نفّذي الاقتراحات من الأعلى (الأحمر أولًا).']},
  weekly:{t:'رسالة الخميس',d:'ثلاثة أمور كل أسبوع: ما تم، والمشكلة، وما تحتاجينه.',s:['اكتبي الثلاثة باختصار وأرسلي.','يصل المؤسس على بريده ويرد هنا.']},
  ladder:{t:'سلّم ترقي المعلمات',d:'مراجعة فصلية لدرجة كل معلمة ومؤشراتها.',s:['✓ تحقق، ✗ لم يتحقق، ؟ يُتحقق يدويًّا.','اعتمدي الترقية لمن استوفت الشروط.'],n:['شروط الدرجات (ومنها الالتزام بالورد واختبار المعلمات) من «لوحة التحكم ← سلّم الترقي».']},
@@ -1048,6 +1067,7 @@ var GUIDE_X=[
  {k:'x_owner',w:function(){return isOwner()},t:'للمالك: رفع إصدار جديد',d:'',s:['من محرر Apps Script: الصقي Code.gs وIndex.html الجديدين واحفظي.','نشر ← إدارة عمليات النشر ← تعديل ← «إصدار جديد» ← نشر.','اختاري الدالة upgradeSystem ثم «تشغيل» مرة واحدة: تعيد المهام التلقائية وتضيف الأعمدة والإعدادات الجديدة.','افتحي «فحص النظام» للتأكد أن لا شيء أحمر.']}
 ];
 var WHATSNEW=[
+ [function(){return true},'🚀 التطبيق أسرع: الدخول وفتح الرئيسية صارا طلبًا واحدًا بدل طلبين، والشاشات التي تُفتح معًا تُرسل إلى Google مرة واحدة، والشاشة التي فتحتِها قبل ثوانٍ تظهر فورًا. 📌 تفتحين «الخزنة» ثم ترجعين إليها بعد 10 ثوانٍ: تظهر في الحال؛ وإن سجّلتِ دفعة بينهما تُحمَّل من جديد. (المادة 127، ويُضبط من الإعدادات)'],
  [function(){return true},'⚡ «الواجهة السريعة»: النظام نفسه برابط جديد يفتح فورًا ويُثبَّت على الجوال كتطبيق (scitech-hub.github.io/Dar-Al-Kham-Quran-Al-Kareem/app). البيانات نفسها في جدول الدار، والرابط القديم يبقى يعمل. وتُطفأ من الإعدادات «الواجهة السريعة».'],
  [function(){return isAdmin()||isOwner()},'💾 مراقبة سعة الجدول: ينبّه النظام المالك والإدارة قبل امتلاء جدول Google بوقت كاف (60% أصفر، 80% أحمر) أو حين يزيد الطلاب على 1000، حتى ننتقل إلى قاعدة بيانات في وقت مريح (المادة 127).'],
  [function(){return isAdmin()||canMoney()},'💼 الحصص الخاصة: سعر للكبير (60 للساعة) وزيادة «الوقت النادر» (30%) حين لا تتوفر معلمة أو وقت، والإدارة تتفق بينهما ولا تنزل عن الأساسي إلا بموافقة المالك (المادة 118). ويُغيَّران من الإعدادات.'],
@@ -1310,6 +1330,7 @@ function asTok(t){var out=[];nz(t).replace(/[؟?!.,،:;()«»"'\-]/g,' ').split(
 function asExpand(q){var toks=asTok(q),syn=[];AS_SYN.forEach(function(g){var G=g.map(nz);if(G.some(function(x){return toks.indexOf(x)>=0}))G.forEach(function(x){if(toks.indexOf(x)<0&&syn.indexOf(x)<0)syn.push(x)})});return {toks:toks,syn:syn}}
 /* أسئلة شائعة ليس لها شاشة مستقلة في الدليل */
 var AS_FAQ=[
+ {k:'settings',w:function(){return true},t:'لماذا يتأخر النظام أحيانًا؟ وكيف أسرّعه؟',q:'بطيء بطء يتأخر سرعة تحميل ينتظر يلف التطبيق ثقيل اسرع',d:'',s:function(){return ['كل طلب إلى جدول Google يأخذ نحو 3 ثوانٍ مهما صغر، وأحيانًا أكثر إذا كان النظام نائمًا (أول فتح في الصباح).','استعملي التطبيق (الواجهة السريعة) وثبّتيه على الشاشة الرئيسية: يفتح من آخر نسخة فورًا ثم يتحدث.','الشاشات التي تُفتح معًا تُرسل مرة واحدة، والشاشة التي فتحتِها قبل ثوانٍ تظهر في الحال.','لا تضغطي الزر مرتين: انتظري علامة «✓ حُفظ في النظام».','📌 المالك يضبط «دمج الطلبات» و«الذاكرة القصيرة» من الإعدادات (المادة 127).']}},
  {k:'finAudit',w:function(){return isAdmin()||canMoney()||canFinC()},t:'ظهر فرق في الخزنة: من أين جاء؟ وكيف نمنعه؟',q:'فرق الخزنة عجز زيادة نقص تكرار مكرر مدقق مالي مراجعة ضاعت الفلوس اين الباقي',d:'',s:function(){return ['أغلب الفروق ليست مالًا ضائعًا بل تسجيلًا خاطئًا: مال سُجّل مرتين، أو سُجّل متأخرًا بتاريخ قبل تسليم أو جرد، أو جرد كُتب فيه إيراد اليوم وحده.','افتحي «المالية ← 🛡️ المدقق المالي»: يعرض هذه الحالات بأسمائها ومبالغها، ولكل منها ما يُفعل.','ثم «📒 سجل الحركات المالية» بين آخر جردين.','لا تُسوّى الفروق قبل هذه المراجعة (المادة 126).','والوقاية: كل مال يُسجَّل لحظة قبضه بيومه، وجرد الصندوق كله كل ليلة، وكل تسليم يُسجَّل في «حركة الخزنة» في يومه.','📌 مثال: فرق 870 (20/12) كان تكرارًا في التسجيل، وبعد التصحيح بقي 5 فقط.']}},
  {k:'cashDaily',w:function(){return isAdmin()||canMoney()},t:'كيف أجرد الصندوق؟',q:'جرد الصندوق عد الفلوس كيف اجرد كل ما في الصندوق صافي اليوم الخزنة',d:'',s:function(){return ['من الرئيسية: «🧮 جرد الصندوق» (أو «الخزنة»).','عدّي كل الفلوس الموجودة في الصندوق الآن، ومعها رصيد التحويل إن وُجد. ويمكنكِ «عدّ بالفئات» فيجمعها النظام.','اكتبي المجموع ثم «تسجيل». النظام يحسب الفرق وحده، فلا تخصمي ولا تجمعي بيدكِ.','⚠ الجرد = كل ما في الصندوق، لا إيراد اليوم وحده.','📌 مثال: في الصندوق 1085 من الأيام الماضية + 70 اليوم ← اكتبي 1155، لا 70.']}},
  {k:'records',w:function(){return true},t:'ولي أمر دخل الحلقة وجلس فيها: ماذا نفعل؟',q:'ولي امر دخل الحلقة زائر غرفة جلس مكان المعلمة لاب توب دخلت الحلقه بدون استئذان',d:'',s:function(){return ['المادة 125: لا يدخل ولي أمر ولا زائر غرفة الحلقة أثناءها إلا بإذن الإدارة ومعه السكرتيرة، وليس في الدار مكان انتظار: يترك ابنه ويعود قبل النهاية بخمس دقائق.','المعلمة (والبديلة كذلك) تقول بأدب: «أهلًا بحضرتك، هل معكِ إذن من الإدارة؟ نسلّمكِ ابنكِ من باب الغرفة في آخر الحلقة»، ثم تُبلغ السكرتيرة فورًا.','السكرتيرة مسؤولة عن الباب: لا يدخل أحد غرفة إلا بعلمها، وتسجّل ما حدث في «سجل الإبلاغ».','الإدارة تتواصل مع ولي الأمر بأدب: أول مرة تنبيه وشرح للقاعدة، وعند التكرار قرار.','📌 مثال: دخلت أم طالب حلقة بديلة وجلست مكان المعلمة ← تطلب منها البديلة الانتظار خارجًا وتُبلغ السكرتيرة.']}},

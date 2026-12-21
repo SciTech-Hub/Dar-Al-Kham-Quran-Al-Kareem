@@ -1,7 +1,7 @@
 {
-  "name": "نظام دار خادم القرآن الكريم",
-  "short_name": "دار خادم القرآن",
-  "description": "النظام الداخلي لدار خادم القرآن الكريم بأخميم: الحضور والتحصيل والمتابعة.",
+  "name": "دار خادم القرآن الكريم",
+  "short_name": "دار القرآن",
+  "description": "تطبيق دار خادم القرآن الكريم بأخميم: متابعة حفظ الطالب وحضوره لولي الأمر، وتحضير الحلقات للمعلمات، والإدارة والتحصيل لفريق الدار، والتسجيل والكفالة.",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "./index.html#home",
@@ -11,9 +11,88 @@
   "background_color": "#ffffff",
   "theme_color": "#124a34",
   "icons": [
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
-    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "id": "./",
+  "categories": [
+    "education"
+  ],
+  "shortcuts": [
+    {
+      "name": "تسجيل طالب جديد",
+      "url": "./index.html?p=register",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "اكفل طالبًا",
+      "url": "./index.html?p=kafala",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "تحقق من شهادة",
+      "url": "./index.html?p=verify",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "../play/phone-2-portal.png",
+      "sizes": "1080x1920",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "بوابة الدار"
+    },
+    {
+      "src": "../play/phone-4-register.png",
+      "sizes": "1080x1920",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "تسجيل طالب"
+    },
+    {
+      "src": "../play/phone-6-login.png",
+      "sizes": "1080x1920",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "دخول فريق الدار"
+    }
   ]
 }

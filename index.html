@@ -328,7 +328,190 @@ footer .social a{background:transparent;border-color:rgba(255,255,255,.35);color
 .share-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;padding-top:18px;border-top:1px solid rgba(18,74,52,.15)}
 .share-btn{display:inline-flex;align-items:center;justify-content:center;padding:10px 18px;border-radius:999px;font:inherit;font-weight:700;font-size:.95rem;cursor:pointer;text-decoration:none;border:1.5px solid #124a34;color:#124a34;background:transparent}
 .share-btn.wa{background:#1f9d55;border-color:#1f9d55;color:#fff}
+
+/* ===================== التصاميم وطريقة العرض (2026-12) =====================
+   يختار الزائر التصميم والحجم من زر «طريقة العرض»، ويُحفظ اختياره على جهازه فقط.
+   «تلقائي» = التصميم الأصيل، ويتحول وحده في رمضان والعيدين. */
+html[data-size="s"]{font-size:93.75%}
+html[data-size="m"]{font-size:100%}
+html[data-size="l"]{font-size:112.5%}
+html[data-size="xl"]{font-size:125%}
+
+:root[data-design="modern"]{
+  color-scheme:light;--bg:#F5F7F6;--surface:#FFFFFF;--tint:#E8F1EC;--green:#0B6E4F;--green-deep:#084F39;--gold:#B0832A;--gold-soft:#EEE2C3;
+  --ink:#14201A;--muted:#52615A;--line:#E1E7E3;--on-green:#fff;--head:'IBM Plex Sans Arabic','Segoe UI',Tahoma,sans-serif}
+:root[data-design="modern"] h1,:root[data-design="modern"] h2,:root[data-design="modern"] h3{font-weight:700;letter-spacing:0}
+:root[data-design="modern"] .ornament::before,:root[data-design="modern"] .ornament::after{max-width:36px}
+:root[data-design="modern"] .pcard,:root[data-design="modern"] .contact-card,:root[data-design="modern"] .carousel{border-radius:14px}
+:root[data-design="modern"] .btn{border-radius:12px}
+:root[data-design="calm"]{
+  color-scheme:light;--bg:#F3EEE4;--surface:#FFFCF6;--tint:#ECE5D6;--green:#46604A;--green-deep:#324634;--gold:#97733A;--gold-soft:#E5D7BA;
+  --ink:#2B2A24;--muted:#67635A;--line:#E0D7C4;--on-green:#fff}
+:root[data-design="calm"] body{line-height:2}
+:root[data-design="night"]{
+  color-scheme:dark;--bg:#0F1A15;--surface:#16241D;--tint:#1B2C23;--green:#62B68B;--green-deep:#8ACBA8;--gold:#D9AE5A;--gold-soft:#3A3322;
+  --ink:#E8EFEA;--muted:#A8B7AE;--line:#26382E;--on-green:#0C1712}
+:root[data-design="ramadan"]{
+  color-scheme:light;--bg:#F4F2EC;--surface:#FFFFFF;--tint:#EAEEF6;--green:#1E3A6B;--green-deep:#142A52;--gold:#B5852D;--gold-soft:#EEDFBC;
+  --ink:#16203A;--muted:#525C72;--line:#DFDDD3;--on-green:#fff}
+:root[data-design="eid"]{
+  color-scheme:light;--bg:#FBF7EE;--surface:#FFFFFF;--tint:#EFF4EC;--green:#17553A;--green-deep:#0F3F2A;--gold:#C08A1E;--gold-soft:#F1E1B8;
+  --ink:#1C2A22;--muted:#5A6A61;--line:#EADFC6;--on-green:#fff}
+
+/* شريط المناسبة (رمضان والعيدين) */
+.occ{display:none;background:var(--green-deep);color:#fff;text-align:center;font-size:.92rem;padding:.35rem 1rem;font-weight:600}
+.occ svg{width:1.05rem;height:1.05rem;vertical-align:-.18rem;margin-inline-end:.35rem;color:var(--gold-soft)}
+:root[data-occ] .occ{display:block}
+
+/* ===== أحجام الأيقونات: مقاييس عالمية (أيقونة 24 داخل مربع 48) وتكبر وتصغر مع حجم العرض ===== */
+.pillar .ic{width:3.25rem;height:3.25rem;border-width:1px}
+.pillar .ic svg{width:1.6rem;height:1.6rem}
+.pcard .pic{width:3rem;height:3rem;border-radius:.9rem}
+.pcard .pic svg{width:1.5rem;height:1.5rem}
+.contact-card .ic{width:3rem;height:3rem;border-radius:.8rem}
+.contact-card .ic svg{width:1.5rem;height:1.5rem}
+.ph svg{width:1.75rem;height:1.75rem}
+.btn svg{width:1.2rem;height:1.2rem}
+.wa-float{width:3.4rem;height:3.4rem}
+.wa-float svg{width:1.7rem;height:1.7rem}
+.brand img{width:3rem;height:3rem}
+.pcard{padding:1.15rem 1rem;gap:.55rem}
+.pcard b{font-size:1.08rem}
+@media (max-width:900px){
+  .hero-logo{width:min(140px,38vw)}
+  .portal{gap:.7rem}
+  .pcard{padding:.9rem .7rem}
+  .pcard b{font-size:1rem}
+  .pcard small{font-size:.82rem;line-height:1.5}
+}
+
+/* ===== زر «طريقة العرض» ولوحته ===== */
+.bar-tools{display:flex;align-items:center;gap:.2rem}
+.view-btn{background:none;border:1px solid var(--line);color:var(--green-deep);width:2.6rem;height:2.6rem;border-radius:999px;display:grid;place-items:center;cursor:pointer}
+.view-btn svg{width:1.3rem;height:1.3rem}
+.view-btn:hover{background:var(--tint)}
+.vp-back{position:fixed;inset:0;background:rgba(0,0,0,.25);z-index:80;display:none}
+.vp{position:fixed;z-index:81;top:calc(80px + env(safe-area-inset-top,0px));inset-inline-end:max(1rem,calc((100vw - 1120px)/2));width:min(360px,calc(100vw - 2rem));background:var(--surface);color:var(--ink);
+  border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.18);padding:1.1rem 1.1rem 1rem;display:none}
+.vp.open,.vp-back.open{display:block}
+.vp h3{font-size:1.15rem;margin-bottom:.2rem;font-family:var(--body)}
+.vp .vp-sub{font-size:.85rem;color:var(--muted);margin-bottom:.8rem}
+.vp label.t{display:block;font-weight:600;font-size:.92rem;margin:.6rem 0 .4rem}
+.vp-des{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
+.vp-des button{border:1.5px solid var(--line);background:var(--bg);border-radius:12px;padding:.5rem .3rem .45rem;cursor:pointer;color:var(--ink);font:inherit;font-size:.8rem;display:flex;flex-direction:column;align-items:center;gap:.3rem}
+.vp-des button i{display:flex;width:2.3rem;height:1.15rem;border-radius:999px;overflow:hidden;border:1px solid rgba(0,0,0,.08)}
+.vp-des button i b{flex:1}
+.vp-des button[aria-pressed="true"]{border-color:var(--green);box-shadow:0 0 0 2px color-mix(in srgb,var(--green) 25%,transparent)}
+.vp-des button em{font-style:normal;font-size:.68rem;color:var(--gold)}
+.vp-size{display:flex;gap:.4rem}
+.vp-size button{flex:1;border:1.5px solid var(--line);background:var(--bg);border-radius:12px;padding:.35rem 0;cursor:pointer;color:var(--ink);font-family:var(--head);line-height:1.4}
+.vp-size button[aria-pressed="true"]{border-color:var(--green);background:var(--tint)}
+.vp-foot{display:flex;justify-content:space-between;align-items:center;margin-top:.9rem;font-size:.8rem;color:var(--muted)}
+.vp-done{width:100%;margin-top:.8rem;padding:.6rem}
+.vp-foot button{background:none;border:0;color:var(--green-deep);font:inherit;font-weight:600;cursor:pointer;text-decoration:underline}
+@media (max-width:600px){
+  .vp{top:auto;bottom:0;inset-inline:0;width:100%;border-radius:20px 20px 0 0;padding-bottom:calc(1rem + env(safe-area-inset-bottom,0px))}
+}
+
+/* ===== ألبوم الصور: الأزرار تحت الصورة لا فوقها، والصورة تكبر بلمسة ===== */
+.carousel{padding:.7rem .7rem 3.6rem;width:100%}
+.carousel.small{max-width:520px}
+.carousel.small .car-track,.car-track{aspect-ratio:3/4}
+.car-track figure{cursor:zoom-in}
+.car-btn{top:auto;bottom:.7rem;width:2.6rem;height:2.6rem}
+.car-btn svg{width:1.3rem;height:1.3rem}
+.car-prev{inset-inline-start:.9rem}.car-next{inset-inline-end:.9rem}
+.car-cap{transition:opacity .3s}
+.car-dots{position:absolute;bottom:1.55rem;inset-inline:4rem;margin:0}
+.car-zoom{position:absolute;bottom:.6rem;inset-inline-end:.6rem;z-index:2;background:rgba(0,0,0,.55);color:#fff;border-radius:999px;padding:.2rem .65rem;font-size:.78rem;display:flex;align-items:center;gap:.3rem;pointer-events:none}
+.car-zoom svg{width:.95rem;height:.95rem}
+img[data-zoom]{cursor:zoom-in}
+
+/* عارض الصور بملء الشاشة */
+.lb{position:fixed;inset:0;z-index:120;background:#0b120f;display:none;flex-direction:column;color:#fff}
+.lb.open{display:flex}
+.lb-top{display:flex;justify-content:space-between;align-items:center;padding:calc(.6rem + env(safe-area-inset-top,0px)) 1rem .6rem;font-size:.95rem}
+.lb-top button,.lb-nav{background:rgba(0,0,0,.5);box-shadow:0 0 0 1px rgba(255,255,255,.25);border:0;color:#fff;width:2.75rem;height:2.75rem;border-radius:999px;display:grid;place-items:center;cursor:pointer}
+.lb-top svg,.lb-nav svg{width:1.4rem;height:1.4rem}
+.lb-stage{flex:1;position:relative;overflow:hidden;touch-action:pinch-zoom;display:grid;place-items:center}
+.lb-stage img{max-width:100%;max-height:100%;object-fit:contain;transition:transform .25s ease;user-select:none;-webkit-user-drag:none}
+.lb-stage img.z{transform:scale(2.2);cursor:zoom-out}
+.lb-nav{position:absolute;top:50%;transform:translateY(-50%)}
+.lb-prev{inset-inline-start:.8rem}.lb-next{inset-inline-end:.8rem}
+.lb-cap{text-align:center;padding:.6rem 1rem calc(.9rem + env(safe-area-inset-bottom,0px));font-weight:600}
+.lb-cap small{display:block;font-weight:400;opacity:.7;font-size:.8rem}
+@media (prefers-reduced-motion:reduce){.lb-stage img{transition:none}}
+.brand{order:1}.menu{order:2}.bar-tools{order:3}
 </style>
+<script>
+/* طريقة العرض: التصميم والحجم والمناسبات — يُحفظ على جهاز الزائر فقط (localStorage)، ولا يُرسل شيء */
+(function(){
+  var R=document.documentElement,K='dk_site_view',P={d:'auto',s:'m'};
+  try{var x=JSON.parse(localStorage.getItem(K)||'{}');if(x.d)P.d=x.d;if(x.s)P.s=x.s}catch(e){}
+  var D=[
+    {k:'auto',n:'تلقائي',c:['#17553A','#A87C24','#F8F6EF'],tag:'المقترح'},
+    {k:'asil',n:'الأصيل',c:['#17553A','#A87C24','#F8F6EF']},
+    {k:'modern',n:'العصري',c:['#0B6E4F','#B0832A','#F5F7F6']},
+    {k:'calm',n:'الهادئ',c:['#46604A','#97733A','#F3EEE4']},
+    {k:'night',n:'الليلي',c:['#16241D','#62B68B','#D9AE5A']},
+    {k:'ramadan',n:'رمضاني',c:['#1E3A6B','#B5852D','#F4F2EC']},
+    {k:'eid',n:'العيد',c:['#17553A','#C08A1E','#FBF7EE']}];
+  /* المناسبة من التقويم الهجري (أم القرى) في جهاز الزائر */
+  function occ(){try{var f=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{month:'numeric',day:'numeric'}).formatToParts(new Date()),m=0,d=0;
+    f.forEach(function(p){if(p.type==='month')m=+p.value;if(p.type==='day')d=+p.value});
+    if(m===9)return{d:'ramadan',t:'رمضان كريم — تقبّل الله منا ومنكم الصيام والقيام'};
+    if(m===10&&d<=3)return{d:'eid',t:'عيد فطر مبارك — كل عام وأنتم بخير'};
+    if(m===12&&d>=9&&d<=13)return{d:'eid',t:'عيد أضحى مبارك — كل عام وأنتم بخير'};}catch(e){}return null}
+  var O=occ();
+  function apply(){
+    var d=P.d==='auto'?(O?O.d:''):(P.d==='asil'?'':P.d);
+    if(d)R.setAttribute('data-design',d);else R.removeAttribute('data-design');
+    if(d==='night')R.setAttribute('data-theme','dark');else if(P.d!=='auto')R.setAttribute('data-theme','light');else R.removeAttribute('data-theme');
+    R.setAttribute('data-size',P.s);
+    var showOcc=O&&(d==='ramadan'||d==='eid');if(showOcc){R.setAttribute('data-occ','1');var t=document.getElementById('occTxt');if(t)t.textContent=O.t}else R.removeAttribute('data-occ');
+    var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',getComputedStyle(R).getPropertyValue('--green-deep').trim()||'#124a34');
+    var b=document.getElementById('vpDes');if(b)b.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.d===P.d?'true':'false')});
+    var z=document.getElementById('vpSize');if(z)z.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.s===P.s?'true':'false')});
+  }
+  function save(){try{localStorage.setItem(K,JSON.stringify(P))}catch(e){}apply()}
+  apply();
+  document.addEventListener('DOMContentLoaded',function(){
+    var box=document.getElementById('vpDes'),pn=document.getElementById('viewPanel'),bk=document.getElementById('vpBack'),bt=document.getElementById('viewBtn');if(!box)return;
+    box.innerHTML=D.map(function(x){return '<button data-d="'+x.k+'" aria-pressed="false"><i>'+x.c.map(function(c){return '<b style="background:'+c+'"></b>'}).join('')+'</i>'+x.n+(x.tag?'<em>'+x.tag+'</em>':'')+'</button>'}).join('');
+    box.onclick=function(e){var b=e.target.closest('button');if(!b)return;P.d=b.dataset.d;save()};
+    document.getElementById('vpSize').onclick=function(e){var b=e.target.closest('button');if(!b)return;P.s=b.dataset.s;save()};
+    document.getElementById('vpReset').onclick=function(){P={d:'auto',s:'m'};save()};
+    function open(v){pn.classList.toggle('open',v);bk.classList.toggle('open',v);bt.setAttribute('aria-expanded',v?'true':'false');if(v)pn.querySelector('button').focus()}
+    bt.onclick=function(){open(!pn.classList.contains('open'))};document.getElementById('vpDone').onclick=function(){open(false);bt.focus()};bk.onclick=function(){open(false)};
+    document.addEventListener('keydown',function(e){if(e.key==='Escape')open(false)});
+    apply();
+  });
+})();
+/* عارض الصور: لمسة على أي صورة في الألبوم أو صور التكريم تفتحها بملء الشاشة، مع السحب والتكبير */
+(function(){
+  var L,img,cap,cnt,list=[],i=0;
+  function show(n){i=(n+list.length)%list.length;var it=list[i];img.classList.remove('z');img.src=it.src;img.alt=it.cap||'صورة من الدار';
+    cap.innerHTML=(it.cap?it.cap:'')+'<small>اضغط مرتين للتكبير، واسحب للتالية</small>';cnt.textContent=list.length>1?'الصورة '+(i+1)+' من '+list.length:'';
+    document.getElementById('lbPrev').hidden=document.getElementById('lbNext').hidden=list.length<2}
+  window.dkLightbox=function(items,n){if(!L)return;list=items;show(n||0);L.classList.add('open');document.body.style.overflow='hidden';document.getElementById('lbClose').focus()};
+  function close(){L.classList.remove('open');document.body.style.overflow=''}
+  document.addEventListener('DOMContentLoaded',function(){
+    L=document.getElementById('lb');if(!L)return;img=document.getElementById('lbImg');cap=document.getElementById('lbCap');cnt=document.getElementById('lbCount');
+    document.getElementById('lbClose').onclick=close;document.getElementById('lbPrev').onclick=function(){show(i-1)};document.getElementById('lbNext').onclick=function(){show(i+1)};
+    img.ondblclick=function(){img.classList.toggle('z')};
+    var last=0;img.addEventListener('touchend',function(e){var t=Date.now();if(t-last<300){img.classList.toggle('z');e.preventDefault()}last=t});
+    var x0=null;var st=document.getElementById('lbStage');
+    st.addEventListener('touchstart',function(e){x0=e.touches.length===1?e.touches[0].clientX:null},{passive:true});
+    st.addEventListener('touchend',function(e){if(x0===null||img.classList.contains('z'))return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>50)show(dx<0?i-1:i+1);x0=null});
+    st.addEventListener('click',function(e){if(e.target===st)close()});
+    document.addEventListener('keydown',function(e){if(!L.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(i+1);if(e.key==='ArrowRight')show(i-1)});
+    /* صور التكريم والملصقات خارج الألبوم */
+    document.addEventListener('click',function(e){var t=e.target.closest('img[data-zoom],.honor img,.poster img');if(!t||t.closest('.lb'))return;
+      var grp=[].slice.call(document.querySelectorAll('.page.active img[data-zoom],.page.active .honor img,.page.active .poster img'));if(grp.indexOf(t)<0)grp=[t];
+      dkLightbox(grp.map(function(x){var f=x.closest('figure');return{src:x.currentSrc||x.src,cap:(f&&f.querySelector('figcaption')&&f.querySelector('figcaption').textContent)||x.alt}}),grp.indexOf(t))});
+  });
+})();
+</script>
 </head>
 <body>
 
@@ -363,9 +546,14 @@ footer .social a{background:transparent;border-color:rgba(255,255,255,.35);color
       <img src="logo.webp" alt="شعار دار خادم القرآن الكريم" width="52" height="52">
       <span><b>دار خادم القرآن</b><small>أخميم، سوهاج</small></span>
     </a>
-    <button class="menu-toggle" aria-label="القائمة" aria-expanded="false" aria-controls="menu">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-    </button>
+    <div class="bar-tools">
+      <button class="view-btn" id="viewBtn" aria-label="طريقة العرض: التصميم والحجم" aria-haspopup="dialog" aria-controls="viewPanel">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>
+      </button>
+      <button class="menu-toggle" aria-label="القائمة" aria-expanded="false" aria-controls="menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
     <ul class="menu" id="menu">
       <li><a href="#home">الرئيسية</a></li>
       <li><a href="#about">من نحن</a></li>
@@ -377,6 +565,29 @@ footer .social a{background:transparent;border-color:rgba(255,255,255,.35);color
     </ul>
   </div>
 </header>
+<div class="occ" id="occBar" role="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><span id="occTxt"></span></div>
+<div class="vp-back" id="vpBack"></div>
+<div class="vp" id="viewPanel" role="dialog" aria-modal="false" aria-labelledby="vpT">
+  <h3 id="vpT">طريقة العرض</h3>
+  <p class="vp-sub">اختر التصميم والحجم المريحين لك.</p>
+  <label class="t">التصميم</label>
+  <div class="vp-des" id="vpDes"></div>
+  <label class="t">الحجم</label>
+  <div class="vp-size" id="vpSize">
+    <button data-s="s" style="font-size:.9rem">أ صغير</button><button data-s="m" style="font-size:1.05rem">أ متوسط</button><button data-s="l" style="font-size:1.2rem">أ كبير</button><button data-s="xl" style="font-size:1.35rem">أ أكبر</button>
+  </div>
+  <div class="vp-foot"><span>يُحفظ اختيارك على هذا الجهاز فقط.</span><button id="vpReset">إعادة الضبط</button></div>
+  <button class="btn btn-green vp-done" id="vpDone">تم</button>
+</div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="عرض الصورة">
+  <div class="lb-top"><span id="lbCount"></span><button id="lbClose" aria-label="إغلاق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="lb-stage" id="lbStage"><img id="lbImg" alt="">
+    <button class="lb-nav lb-prev" id="lbPrev" aria-label="السابقة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></button>
+    <button class="lb-nav lb-next" id="lbNext" aria-label="التالية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 6-6 6 6 6"/></svg></button>
+  </div>
+  <p class="lb-cap" id="lbCap"></p>
+</div>
+
 
 <main>
 
@@ -390,7 +601,7 @@ footer .social a{background:transparent;border-color:rgba(255,255,255,.35);color
         <p class="lead measure">حلقات لتحفيظ القرآن الكريم وتعليم العلوم الشرعية للبراعم والأطفال والزهرات والنساء في أخميم، يتعلم فيها الطالب الحفظ المتقن والتلاوة الصحيحة والأدب الحسن.</p>
         <div class="actions">
           <a class="btn btn-green" href="https://wa.me/201508782944?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%AA%D8%B3%D8%AC%D9%8A%D9%84%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%AF%D8%A7%D8%B1" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>سجّل الآن على واتساب</a>
-          <a class="btn btn-ghost" href="https://script.google.com/macros/s/AKfycbxJ5RZ6JxcAOplRYYtbemvGg6_9vnzmoxra_8VOE5Gr_JuyYpeTXvHJFVMaH-SDRIbP4g/exec?p=register" target="_blank" rel="noopener">سجّل إلكترونيًّا</a>
+          <a class="btn btn-ghost" href="app/?p=register">سجّل إلكترونيًّا</a>
           <a class="btn btn-ghost" href="#programs">تعرّف على البرامج</a>
         </div>
       </div>
@@ -434,14 +645,14 @@ footer .social a{background:transparent;border-color:rgba(255,255,255,.35);color
         <p class="measure" style="margin:0 auto 2rem">كل خدمات الدار من مكان واحد، مربوطة بنظامنا الداخلي مباشرة: يصل طلبك إلى الإدارة في لحظته.</p>
       </div>
       <div class="portal">
-        <a class="pcard" href="https://script.google.com/macros/s/AKfycbxJ5RZ6JxcAOplRYYtbemvGg6_9vnzmoxra_8VOE5Gr_JuyYpeTXvHJFVMaH-SDRIbP4g/exec?p=register" target="_blank" rel="noopener"><span class="pic"><svg><use href="#i-userplus"/></svg></span><b>تسجيل طالب جديد</b><small>البراعم والأطفال والزهرات</small></a>
-        <a class="pcard" href="https://script.google.com/macros/s/AKfycbxJ5RZ6JxcAOplRYYtbemvGg6_9vnzmoxra_8VOE5Gr_JuyYpeTXvHJFVMaH-SDRIbP4g/exec?p=register&amp;a=1" target="_blank" rel="noopener"><span class="pic"><svg><use href="#i-book"/></svg></span><b>تسجيل الكبار</b><small>حلقات النساء والكبار</small></a>
-        <a class="pcard" href="https://script.google.com/macros/s/AKfycbxJ5RZ6JxcAOplRYYtbemvGg6_9vnzmoxra_8VOE5Gr_JuyYpeTXvHJFVMaH-SDRIbP4g/exec?p=kafala" target="_blank" rel="noopener"><span class="pic"><svg><use href="#i-heart"/></svg></span><b>اكفل طالبًا</b><small>اختر طالبًا وتابع أثر كفالتك</small></a>
-        <a class="pcard" href="https://script.google.com/macros/s/AKfycbxJ5RZ6JxcAOplRYYtbemvGg6_9vnzmoxra_8VOE5Gr_JuyYpeTXvHJFVMaH-SDRIbP4g/exec?p=support" target="_blank" rel="noopener"><span class="pic"><svg><use href="#i-gift"/></svg></span><b>ادعم الدار</b><small>مصاحف، جوائز، تشغيل</small></a>
-        <a class="pcard" href="https://script.google.com/macros/s/AKfycbxJ5RZ6JxcAOplRYYtbemvGg6_9vnzmoxra_8VOE5Gr_JuyYpeTXvHJFVMaH-SDRIbP4g/exec?p=verify" target="_blank" rel="noopener"><span class="pic"><svg><use href="#i-cert"/></svg></span><b>تحقق من شهادة</b><small>تأكد من شهادة صادرة عن الدار</small></a>
-        <a class="pcard" href="https://script.google.com/macros/s/AKfycbxJ5RZ6JxcAOplRYYtbemvGg6_9vnzmoxra_8VOE5Gr_JuyYpeTXvHJFVMaH-SDRIbP4g/exec?p=teacher" target="_blank" rel="noopener"><span class="pic"><svg><use href="#i-cap"/></svg></span><b>انضمي إلى معلماتنا</b><small>قدّمي طلبك معلمةً في الدار</small></a>
-        <a class="pcard" href="https://script.google.com/macros/s/AKfycbxJ5RZ6JxcAOplRYYtbemvGg6_9vnzmoxra_8VOE5Gr_JuyYpeTXvHJFVMaH-SDRIbP4g/exec?p=feedback" target="_blank" rel="noopener"><span class="pic"><svg><use href="#i-chat"/></svg></span><b>اقتراح أو شكوى</b><small>صوتك يصل إلى الإدارة</small></a>
-        <a class="pcard" href="https://script.google.com/macros/s/AKfycbxJ5RZ6JxcAOplRYYtbemvGg6_9vnzmoxra_8VOE5Gr_JuyYpeTXvHJFVMaH-SDRIbP4g/exec" target="_blank" rel="noopener"><span class="pic"><svg><use href="#i-key"/></svg></span><b>دخول الفريق</b><small>للإدارة والمعلمات</small></a>
+        <a class="pcard" href="app/?p=register"><span class="pic"><svg><use href="#i-userplus"/></svg></span><b>تسجيل طالب جديد</b><small>البراعم والأطفال والزهرات</small></a>
+        <a class="pcard" href="app/?p=register&amp;a=1"><span class="pic"><svg><use href="#i-book"/></svg></span><b>تسجيل الكبار</b><small>حلقات النساء والكبار</small></a>
+        <a class="pcard" href="app/?p=kafala"><span class="pic"><svg><use href="#i-heart"/></svg></span><b>اكفل طالبًا</b><small>اختر طالبًا وتابع أثر كفالتك</small></a>
+        <a class="pcard" href="app/?p=support"><span class="pic"><svg><use href="#i-gift"/></svg></span><b>ادعم الدار</b><small>مصاحف، جوائز، تشغيل</small></a>
+        <a class="pcard" href="app/?p=verify"><span class="pic"><svg><use href="#i-cert"/></svg></span><b>تحقق من شهادة</b><small>تأكد من شهادة صادرة عن الدار</small></a>
+        <a class="pcard" href="app/?p=teacher"><span class="pic"><svg><use href="#i-cap"/></svg></span><b>انضمي إلى معلماتنا</b><small>قدّمي طلبك معلمةً في الدار</small></a>
+        <a class="pcard" href="app/?p=feedback"><span class="pic"><svg><use href="#i-chat"/></svg></span><b>اقتراح أو شكوى</b><small>صوتك يصل إلى الإدارة</small></a>
+        <a class="pcard" href="app/"><span class="pic"><svg><use href="#i-key"/></svg></span><b>دخول الفريق</b><small>للإدارة والمعلمات</small></a>
       </div>
     </div>
   </section>
@@ -518,7 +729,7 @@ footer .social a{background:transparent;border-color:rgba(255,255,255,.35);color
       <h2>اكفل طالبًا</h2>
       <div class="ornament"><svg><use href="#i-star"/></svg></div>
       <p class="measure">في الدار أطفال يحبون القرآن وتعجز أسرهم عن الاشتراك. كفالتك تبقيهم في حلقتهم، ولك أجر كل حرف يقرؤونه.</p>
-      <div class="actions" style="justify-content:center"><a class="btn btn-ghost" href="https://script.google.com/macros/s/AKfycbxJ5RZ6JxcAOplRYYtbemvGg6_9vnzmoxra_8VOE5Gr_JuyYpeTXvHJFVMaH-SDRIbP4g/exec?p=kafala" target="_blank" rel="noopener"><svg><use href="#i-heart"/></svg>اختر طالبًا تكفله</a><a class="btn btn-green" href="https://wa.me/201508782944?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D9%83%D9%81%D8%A7%D9%84%D8%A9%20%D8%B7%D8%A7%D9%84%D8%A8%20%E2%80%94%20%D8%B5%D9%81%D8%AD%D8%A9%20%D8%A7%D9%84%D9%83%D9%81%D8%A7%D9%84%D8%A9%3A%20https%3A%2F%2Fscript.google.com%2Fmacros%2Fs%2FAKfycbxJ5RZ6JxcAOplRYYtbemvGg6_9vnzmoxra_8VOE5Gr_JuyYpeTXvHJFVMaH-SDRIbP4g%2Fexec%3Fp%3Dkafala" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>تواصل لكفالة طالب</a></div>
+      <div class="actions" style="justify-content:center"><a class="btn btn-ghost" href="app/?p=kafala"><svg><use href="#i-heart"/></svg>اختر طالبًا تكفله</a><a class="btn btn-green" href="https://wa.me/201508782944?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D9%83%D9%81%D8%A7%D9%84%D8%A9%20%D8%B7%D8%A7%D9%84%D8%A8%20%E2%80%94%20%D8%B5%D9%81%D8%AD%D8%A9%20%D8%A7%D9%84%D9%83%D9%81%D8%A7%D9%84%D8%A9%3A%20https%3A%2F%2Fscitech-hub.github.io%2FDar-Al-Kham-Quran-Al-Kareem%2Fapp%2F%3Fp%3Dkafala" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>تواصل لكفالة طالب</a></div>
     </div>
   </section>
 </div>
@@ -772,7 +983,7 @@ footer .social a{background:transparent;border-color:rgba(255,255,255,.35);color
           <li><a href="#articles">المقالات</a></li>
           <li><a href="#contact">تواصل معنا</a></li>
           <li><a href="privacy.html">سياسة الخصوصية</a></li>
-          <li><a href="https://script.google.com/macros/s/AKfycbxJ5RZ6JxcAOplRYYtbemvGg6_9vnzmoxra_8VOE5Gr_JuyYpeTXvHJFVMaH-SDRIbP4g/exec?p=verify" target="_blank" rel="noopener">تحقق من شهادة</a></li>
+          <li><a href="app/?p=verify">تحقق من شهادة</a></li>
           <li><a href="https://uddat-albahith.pages.dev/resources#quran" target="_blank" rel="noopener">مقارئ قرآنية مجانية عن بُعد (للكبار)</a></li>
         </ul>
       </div>
@@ -842,9 +1053,11 @@ footer .social a{background:transparent;border-color:rgba(255,255,255,.35);color
     var track=el.querySelector('.car-track'),cap=el.querySelector('.car-cap'),dots=el.querySelector('.car-dots'),i=0,timer;
     if(!items.length){track.innerHTML='';cap.textContent='تُضاف الصور قريبًا';el.querySelectorAll('.car-btn').forEach(function(b){b.hidden=true;});return;}
     track.innerHTML=items.map(function(it,k){return '<figure'+(k?'':' class="on"')+'><img src="'+esc(it.image)+'" alt="'+esc(it.caption||'صورة من الدار')+'" loading="'+(k?'lazy':'eager')+'"></figure>';}).join('');
+    track.insertAdjacentHTML('beforeend','<span class="car-zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5M11 8.5v5M8.5 11h5"/></svg>اضغط للتكبير</span>');
+    track.addEventListener('click',function(){if(window.dkLightbox)dkLightbox(items.map(function(it){return{src:it.image,cap:it.caption}}),i);});
     dots.innerHTML=items.map(function(_,k){return '<button aria-label="الصورة '+(k+1)+'"'+(k?'':' aria-current="true"')+'></button>';}).join('');
     var figs=track.querySelectorAll('figure'),ds=dots.querySelectorAll('button');
-    function go(n){figs[i].classList.remove('on');ds[i].removeAttribute('aria-current');i=(n+figs.length)%figs.length;figs[i].classList.add('on');ds[i].setAttribute('aria-current','true');cap.textContent=items[i].caption||'';}
+    function go(n){figs[i].classList.remove('on');ds[i].removeAttribute('aria-current');i=(n+figs.length)%figs.length;figs[i].classList.add('on');ds[i].setAttribute('aria-current','true');cap.style.opacity=0;var ci=i;setTimeout(function(){if(ci===i){cap.textContent=items[i].caption||'';cap.style.opacity=1;}},300);}
     cap.textContent=items[0].caption||'';
     el.querySelector('.car-next').onclick=function(){go(i+1);restart();};
     el.querySelector('.car-prev').onclick=function(){go(i-1);restart();};
