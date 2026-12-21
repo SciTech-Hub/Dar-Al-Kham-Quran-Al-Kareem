@@ -10,7 +10,7 @@ const {TwaManifest,TwaGenerator,ConsoleLog}=core;
   tm.host=host; tm.startUrl=path+'index.html';
   tm.themeColor=tm.themeColor; tm.navigationColor=tm.themeColor;
   tm.signingKey={path:'/opt/tw/keys/dar-upload.keystore',alias:'dar'};
-  tm.appVersionName='1.0.0'; tm.appVersionCode=1; tm.enableNotifications=false; tm.fallbackType='customtabs';
+  tm.appVersionName='1.0.1'; tm.appVersionCode=2; tm.enableNotifications=false; tm.fallbackType='customtabs';
   tm.webManifestUrl=url;
   const g=new TwaGenerator(); await g.createTwaProject(out,tm,new ConsoleLog('gen'));
   await tm.saveToFile(out+'/twa-manifest.json'); console.log('GEN_OK',tm.host,tm.startUrl);

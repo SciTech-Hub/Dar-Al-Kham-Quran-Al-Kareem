@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 Disallow: /app/
-Sitemap: https://scitech-hub.github.io/Dar-Al-Kham-Quran-Al-Kareem/sitemap.xml
+Sitemap: https://dar-khadim.pages.dev/sitemap.xml
