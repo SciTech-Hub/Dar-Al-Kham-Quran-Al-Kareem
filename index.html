@@ -215,6 +215,45 @@ section{padding:4.5rem 0}
 .prayer .pt.next{border-color:var(--gold);box-shadow:0 0 0 4px var(--gold-soft)}
 .prayer .pt.next small{display:block;color:var(--gold);font-weight:600}
 @media (max-width:700px){.prayer{grid-template-columns:repeat(3,1fr)}}
+/* ===== رفيق الحفظ: استمع وكرّر ===== */
+.hz{display:grid;grid-template-columns:minmax(280px,360px) 1fr;gap:1.4rem;align-items:start;margin-top:1.6rem}
+.hz-set{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:1.3rem;display:grid;gap:.9rem;box-shadow:0 10px 30px rgba(15,63,42,.08)}
+.hz-set label{display:grid;gap:.3rem;font-weight:600;color:var(--ink);font-size:.98rem}
+.hz-set select,.hz-set input{font:inherit;padding:.65rem .8rem;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);width:100%}
+.hz-row{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.hz-main{display:grid;gap:1rem}
+.hz-bar{position:sticky;top:calc(70px + env(safe-area-inset-top,0px));z-index:5;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:1rem 1.1rem;display:grid;gap:.7rem;box-shadow:0 10px 30px rgba(15,63,42,.08)}
+.hz-ctl{display:flex;align-items:center;justify-content:center;gap:.8rem}
+.hz-b{width:52px;height:52px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);color:var(--green-deep);display:grid;place-items:center;cursor:pointer}
+.hz-b svg{width:24px;height:24px}
+.hz-b.play{width:72px;height:72px;background:var(--green);color:var(--on-green);border-color:var(--green)}
+.hz-b.play svg{width:34px;height:34px}
+.hz-st{text-align:center;color:var(--muted);font-size:.95rem;min-height:1.5em}
+.hz-st b{color:var(--green-deep)}
+.hz-prog{height:6px;border-radius:99px;background:var(--tint);overflow:hidden}
+.hz-prog i{display:block;height:100%;width:0;background:var(--gold);transition:width .3s}
+.hz-tools{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem}
+.hz-chip{display:inline-flex;align-items:center;gap:.4rem;padding:.5rem .95rem;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:.92rem;font-weight:600;cursor:pointer;text-decoration:none}
+.hz-chip svg{width:18px;height:18px}
+.hz-chip[aria-pressed="true"]{background:var(--green);color:var(--on-green);border-color:var(--green)}
+.hz-text{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:1.4rem 1.3rem;font-family:'Amiri Quran','Amiri',serif;font-size:clamp(1.55rem,4.2vw,2rem);line-height:2.35;color:var(--ink);text-align:justify}
+.hz-text .bsm{display:block;text-align:center;color:var(--green-deep);margin-bottom:.4rem}
+.hz-text .ay{cursor:pointer;border-radius:10px;padding:.1rem .2rem;transition:background .2s}
+.hz-text .ay:hover{background:var(--tint)}
+.hz-text .ay.on{background:var(--gold-soft);color:var(--ink)}
+.hz-text .n{font-family:'Amiri',serif;color:var(--gold);font-size:.8em;white-space:nowrap}
+.hz-text.test .ay .rest{filter:blur(7px);opacity:.55;user-select:none}
+.hz-text.test .ay.show .rest{filter:none;opacity:1}
+.hz-more{display:grid;gap:.9rem}
+.hz-more summary{cursor:pointer;font-weight:600;color:var(--green-deep);padding:.55rem .8rem;border-radius:12px;background:var(--tint);list-style-position:inside}
+.hz-more[open] summary{margin-bottom:.2rem}
+@media (max-width:900px){.hz-bar{padding:.7rem .8rem;gap:.45rem}.hz-b{width:46px;height:46px}.hz-b.play{width:60px;height:60px}.hz-b.play svg{width:28px;height:28px}.hz-st{font-size:.88rem}}
+.hz-note{font-size:.88rem;color:var(--muted);text-align:center}
+.hz-tease{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.2rem}
+@media (max-width:900px){.hz{grid-template-columns:1fr}.hz-bar{top:calc(62px + env(safe-area-inset-top,0px))}}
+/* العدّ التنازلي للصلاة القادمة */
+.pr-next{margin-top:.5rem;font-weight:600;color:var(--green-deep)}
+.pr-next span{direction:ltr;display:inline-block;font-variant-numeric:tabular-nums}
 /* معرض أكبر */
 .car-track img{object-fit:cover}
 .carousel.small{max-width:560px}
@@ -537,6 +576,13 @@ img[data-zoom]{cursor:zoom-in}
   <symbol id="i-gift" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3.5" y="9" width="17" height="11" rx="1.5"/><path d="M2.5 9h19v-3h-19ZM12 6v14M12 6C10 2.5 6.5 3.5 7.5 6M12 6c2-3.5 5.5-2.5 4.5 0"/></g></symbol>
   <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></g></symbol>
   <symbol id="i-calc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/></g></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/><rect x="13.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path fill="currentColor" d="M16 6.5v11a.8.8 0 0 1-1.25.66L7 12.66a.8.8 0 0 1 0-1.32l7.75-5.5A.8.8 0 0 1 16 6.5z"/><rect x="17.5" y="6" width="2.2" height="12" rx="1" fill="currentColor" transform="translate(-14.5 0)"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path fill="currentColor" d="M8 6.5v11a.8.8 0 0 0 1.25.66L17 12.66a.8.8 0 0 0 0-1.32L9.25 5.84A.8.8 0 0 0 8 6.5z"/><rect x="18.3" y="6" width="2.2" height="12" rx="1" fill="currentColor"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></g></symbol>
+  <symbol id="i-repeat" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2.5 20 5.5 17 8.5"/><path d="M4 11V9.5a4 4 0 0 1 4-4h12"/><path d="M7 21.5 4 18.5 7 15.5"/><path d="M20 13v1.5a4 4 0 0 1-4 4H4"/></g></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M10 13.5a4.5 4.5 0 0 0 6.4.4l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2"/><path d="M14 10.5a4.5 4.5 0 0 0-6.4-.4l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/></g></symbol>
   <symbol id="i-heart" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" d="M12 20s-7.5-4.4-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.6-7.5 10-7.5 10Z"/></symbol>
 </svg>
 
@@ -558,6 +604,7 @@ img[data-zoom]{cursor:zoom-in}
       <li><a href="#home">الرئيسية</a></li>
       <li><a href="#about">من نحن</a></li>
       <li><a href="#programs">البرامج</a></li>
+      <li><a href="#hifz">رفيق الحفظ</a></li>
       <li><a href="#course">دورة المعلمات</a></li>
       <li><a href="#gallery">المعرض</a></li>
       <li><a href="#articles">المقالات</a></li>
@@ -663,6 +710,8 @@ img[data-zoom]{cursor:zoom-in}
         <h2>متى يختم ابنك القرآن؟</h2>
         <div class="ornament"><svg><use href="#i-star"/></svg></div>
         <p class="measure">أداة من دار خادم القرآن: اكتب ما حفظه ابنك ومقدار حفظه في الحصة، فنقدّر لك موعد الختم بإذن الله، مع وقت المراجعة والسرد الذي نشترطه قبل كل جزء جديد.</p>
+        <div class="hz-tease"><a class="btn btn-green" href="#hifz"><svg><use href="#i-play"/></svg>رفيق الحفظ: استمع وكرّر</a></div>
+        <p class="measure" style="margin-top:.6rem;font-size:.95rem">يسمع ابنك الآيات بصوت الحصري أو المنشاوي، ويكرر كل آية العدد الذي تختاره، ثم يختبر نفسه.</p>
       </div>
       <form class="calc" id="khatm" onsubmit="return false">
         <label>الأجزاء المحفوظة الآن <input type="number" id="kJuz" min="0" max="30" value="1" inputmode="numeric"></label>
@@ -777,6 +826,57 @@ img[data-zoom]{cursor:zoom-in}
         <li><h3>التسميع والتصحيح</h3><p>تسميع فردي أو في مجموعات صغيرة، مع ضبط المخارج والأحكام.</p></li>
         <li><h3>الأذكار والآداب</h3><p>ختام الحلقة بالأذكار وتحفة الأطفال وكتاب «علّمني أبي».</p></li>
       </ol>
+    </div>
+  </section>
+</div>
+
+<!-- =========================== رفيق الحفظ =========================== -->
+<div class="page" id="hifz" data-title="رفيق الحفظ: استمع وكرّر | دار خادم القرآن الكريم">
+  <section>
+    <div class="wrap">
+      <div class="center">
+        <h2>رفيق الحفظ: استمع وكرّر</h2>
+        <div class="ornament"><svg><use href="#i-star"/></svg></div>
+        <p class="measure">اختر السورة والآيات والقارئ، وحدد كم مرة تتكرر كل آية. يسمعها ابنك ويردّدها في المهلة بعدها حتى يحفظها، ثم يخفي الآيات ويختبر نفسه.</p>
+      </div>
+      <div class="hz">
+        <form class="hz-set" id="hzSet" onsubmit="return false">
+          <label>السورة <select id="hzS"></select></label>
+          <div class="hz-row">
+            <label>من الآية <input type="number" id="hzF" min="1" value="1" inputmode="numeric"></label>
+            <label>إلى الآية <input type="number" id="hzT" min="1" value="7" inputmode="numeric"></label>
+          </div>
+          <label>القارئ <select id="hzR"></select></label>
+          <details class="hz-more" id="hzMore"><summary>التكرار والمهلة والسرعة</summary>
+          <div class="hz-row">
+            <label>تكرار كل آية <select id="hzK"><option value="1">مرة</option><option value="2">مرتان</option><option value="3" selected>3 مرات</option><option value="5">5 مرات</option><option value="7">7 مرات</option><option value="10">10 مرات</option></select></label>
+            <label>تكرار المقطع كله <select id="hzL"><option value="1" selected>مرة</option><option value="2">مرتان</option><option value="3">3 مرات</option><option value="0">بلا توقف</option></select></label>
+          </div>
+          <div class="hz-row">
+            <label>مهلة الترديد بعد الآية <select id="hzG"><option value="0">بلا مهلة</option><option value="1" selected>بقدر الآية</option><option value="1.5">أطول قليلًا</option></select></label>
+            <label>السرعة <select id="hzV"><option value="0.8">أبطأ</option><option value="1" selected>عادية</option><option value="1.2">أسرع</option></select></label>
+          </div>
+          </details>
+          <p class="hz-note">التلاوات من موقع EveryAyah، والنص بالرسم العثماني.</p>
+        </form>
+        <div class="hz-main">
+          <div class="hz-bar">
+            <div class="hz-ctl">
+              <button type="button" class="hz-b" id="hzPrev" aria-label="الآية السابقة"><svg><use href="#i-prev"/></svg></button>
+              <button type="button" class="hz-b play" id="hzPlay" aria-label="تشغيل"><svg><use href="#i-play"/></svg></button>
+              <button type="button" class="hz-b" id="hzNext" aria-label="الآية التالية"><svg><use href="#i-next"/></svg></button>
+            </div>
+            <div class="hz-st" id="hzSt" aria-live="polite">اضغط تشغيل، أو اضغط أي آية لتبدأ منها.</div>
+            <div class="hz-prog"><i id="hzBar"></i></div>
+          </div>
+          <div class="hz-tools">
+              <button type="button" class="hz-chip" id="hzTest" aria-pressed="false"><svg><use href="#i-eye"/></svg>اختبر نفسك</button>
+              <button type="button" class="hz-chip" id="hzWa"><svg><use href="#i-wa"/></svg>أرسل الواجب</button>
+              <button type="button" class="hz-chip" id="hzCopy"><svg><use href="#i-link"/></svg>نسخ الرابط</button>
+            </div>
+          <div class="hz-text" id="hzText" lang="ar"><p class="empty center">جارٍ تحميل الآيات…</p></div>
+        </div>
+      </div>
     </div>
   </section>
 </div>
@@ -1017,12 +1117,14 @@ img[data-zoom]{cursor:zoom-in}
   function show(){
     var h=(location.hash||'#home').slice(1), id=h;
     if(h.indexOf('article-')===0) id='article';
+    if(h.indexOf('hifz')===0) id='hifz';
     var target=document.getElementById(id);
     if(!target||!target.classList.contains('page')){id='home';target=document.getElementById('home');}
     pages.forEach(function(p){p.classList.toggle('active',p===target);});
     links.forEach(function(a){ if(a.getAttribute('href')==='#'+id||(id==='article'&&a.getAttribute('href')==='#articles')) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
     document.title=target.getAttribute('data-title');
     if(id==='article') renderArticle(h.slice(8));
+    if(id==='hifz'&&window.hifzOpen) window.hifzOpen(h);
     menu.classList.remove('open');toggle.setAttribute('aria-expanded','false');
     window.scrollTo(0,0);
   }
@@ -1103,7 +1205,88 @@ img[data-zoom]{cursor:zoom-in}
  fetch('https://api.aladhan.com/v1/timingsByCity?city=Akhmim&country=Egypt&method=5').then(function(r){return r.json()}).then(function(j){var t=j.data.timings,h=j.data.date.hijri;
   document.getElementById('prDate').textContent=h.weekday.ar+' '+h.day+' '+h.month.ar+' '+h.year+' هـ';
   var now=new Date(),cur=now.getHours()*60+now.getMinutes(),nx=N.findIndex(function(n){var p=t[n[0]].split(':');return n[0]!=='Sunrise'&&(+p[0])*60+(+p[1])>cur});
-  box.innerHTML=N.map(function(n,i){return '<div class="pt'+(i===nx?' next':'')+'"><b>'+n[1]+'</b><span>'+t12(t[n[0]].slice(0,5))+'</span>'+(i===nx?'<small>الصلاة القادمة</small>':'')+'</div>'}).join('')}).catch(function(){box.parentNode.parentNode.style.display='none'})})();
+  var tomorrow=nx<0;if(tomorrow)nx=0;
+  box.innerHTML=N.map(function(n,i){return '<div class="pt'+(i===nx?' next':'')+'"><b>'+n[1]+'</b><span>'+t12(t[n[0]].slice(0,5))+'</span>'+(i===nx?'<small>الصلاة القادمة</small>':'')+'</div>'}).join('');
+  /* عدّ تنازلي حتى الصلاة القادمة (بعد العشاء: فجر الغد بتوقيت اليوم تقريبًا) */
+  var p=t[N[nx][0]].split(':'),due=new Date();due.setHours(+p[0],+p[1],0,0);if(tomorrow)due.setDate(due.getDate()+1);
+  var cd=document.createElement('p');cd.className='pr-next';box.parentNode.querySelector('.center').appendChild(cd);
+  (function tick(){var ms=due-new Date();if(ms<=0){cd.textContent='حان الآن وقت صلاة '+N[nx][1];return}var s=Math.floor(ms/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;
+   cd.innerHTML='المتبقي على '+N[nx][1]+': <span>'+h+':'+('0'+m).slice(-2)+':'+('0'+x).slice(-2)+'</span>';setTimeout(tick,1000)})()}).catch(function(){box.parentNode.parentNode.style.display='none'})})();
+</script>
+<script>
+/* رفيق الحفظ: تشغيل آية آية مع التكرار ومهلة الترديد، واختبار الحفظ بإخفاء الآيات، ومشاركة الواجب برابط */
+(function(){
+ var HZN=["الفاتحة","البقرة","آل عمران","النساء","المائدة","الأنعام","الأعراف","الأنفال","التوبة","يونس","هود","يوسف","الرعد","إبراهيم","الحجر","النحل","الإسراء","الكهف","مريم","طه","الأنبياء","الحج","المؤمنون","النور","الفرقان","الشعراء","النمل","القصص","العنكبوت","الروم","لقمان","السجدة","الأحزاب","سبأ","فاطر","يس","الصافات","ص","الزمر","غافر","فصلت","الشورى","الزخرف","الدخان","الجاثية","الأحقاف","محمد","الفتح","الحجرات","ق","الذاريات","الطور","النجم","القمر","الرحمن","الواقعة","الحديد","المجادلة","الحشر","الممتحنة","الصف","الجمعة","المنافقون","التغابن","الطلاق","التحريم","الملك","القلم","الحاقة","المعارج","نوح","الجن","المزمل","المدثر","القيامة","الإنسان","المرسلات","النبأ","النازعات","عبس","التكوير","الانفطار","المطففين","الانشقاق","البروج","الطارق","الأعلى","الغاشية","الفجر","البلد","الشمس","الليل","الضحى","الشرح","التين","العلق","القدر","البينة","الزلزلة","العاديات","القارعة","التكاثر","العصر","الهمزة","الفيل","قريش","الماعون","الكوثر","الكافرون","النصر","المسد","الإخلاص","الفلق","الناس"],HZC=[7,286,200,176,120,165,206,75,129,109,123,111,43,52,99,128,111,110,98,135,112,78,118,64,77,227,93,88,69,60,34,30,73,54,45,83,182,88,75,85,54,53,89,59,37,35,38,29,18,45,60,49,62,55,78,96,29,22,24,13,14,11,11,18,12,12,30,52,52,44,28,28,20,56,40,31,50,40,46,42,29,19,36,25,22,17,19,26,30,20,15,21,11,8,8,19,5,8,8,11,11,8,3,9,5,4,7,3,6,3,5,4,5,6];
+ var $=function(i){return document.getElementById(i)};
+ var S=$('hzS');if(!S)return;
+ var F=$('hzF'),T=$('hzT'),R=$('hzR'),K=$('hzK'),L=$('hzL'),G=$('hzG'),V=$('hzV'),TX=$('hzText'),ST=$('hzSt'),BAR=$('hzBar'),PL=$('hzPlay');
+ var RC=[['Husary_Muallim_128kbps','محمود خليل الحصري — المصحف المعلّم'],['Minshawy_Teacher_128kbps','محمد صديق المنشاوي — المصحف المعلّم'],['Husary_128kbps','الحصري — مرتّل'],['Minshawy_Murattal_128kbps','المنشاوي — مرتّل'],['Abdul_Basit_Murattal_192kbps','عبد الباسط عبد الصمد — مرتّل'],['Ayman_Sowaid_64kbps','أيمن رشدي سويد'],['Alafasy_128kbps','مشاري العفاسي'],['Muhammad_Ayyoub_128kbps','محمد أيوب']];
+ var AR='٠١٢٣٤٥٦٧٨٩';function an(n){return String(n).replace(/\d/g,function(d){return AR[d]})}
+ var pad=function(n){return ('00'+n).slice(-3)};
+ S.innerHTML=HZN.map(function(n,i){return '<option value="'+(i+1)+'">'+(i+1)+'. '+n+'</option>'}).join('');
+ R.innerHTML=RC.map(function(r,i){return '<option value="'+i+'">'+r[1]+'</option>'}).join('');
+ var KEY='dar_hifz',st={s:1,f:1,t:7,r:0,k:3,l:1,g:1,v:1};
+ try{var sv=JSON.parse(localStorage.getItem(KEY)||'null');if(sv)for(var x in sv)st[x]=sv[x]}catch(e){}
+ var ayat=[],cache={},au=new Audio(),pre=new Audio(),tm=0,playing=false,pos=null,fontOn=false,wl=null;
+ au.preload='auto';pre.preload='auto';
+ function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+ function clamp(){var c=HZC[st.s-1];st.f=Math.min(Math.max(1,st.f|0||1),c);st.t=Math.min(Math.max(st.f,st.t|0||c),c)}
+ function toForm(){S.value=st.s;F.max=T.max=HZC[st.s-1];F.value=st.f;T.value=st.t;R.value=st.r;K.value=st.k;L.value=st.l;G.value=st.g;V.value=st.v}
+ function font(){if(fontOn)return;fontOn=true;var l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Amiri+Quran&display=swap';document.head.appendChild(l)}
+ function load(n){if(cache[n])return Promise.resolve(cache[n]);return fetch('quran/'+pad(n)+'.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(a){cache[n]=a;return a})}
+ var BSM='بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ';
+ function render(){font();TX.innerHTML='<p class="empty center">جارٍ تحميل الآيات…</p>';var n=st.s;
+  load(n).then(function(a){if(n!==st.s)return;ayat=a;var h=(n!==1&&n!==9)?'<span class="bsm">'+BSM+'</span>':'';
+   for(var i=st.f;i<=st.t;i++){var w=a[i-1].split(' '),first=w.shift();h+='<span class="ay" data-a="'+i+'"><span class="w1">'+first+'</span> <span class="rest">'+w.join(' ')+'</span> <span class="n">﴿'+an(i)+'﴾</span></span> '}
+   TX.innerHTML=h;mark()}).catch(function(){TX.innerHTML='<p class="empty center">تعذّر تحميل الآيات. تحقّق من الاتصال ثم أعد المحاولة.</p>'})}
+ function src(s,a){return 'https://everyayah.com/data/'+RC[st.r][0]+'/'+pad(s)+pad(a)+'.mp3'}
+ function first(){return {loop:1,a:st.f,rep:1,bas:st.f===1&&st.s!==1&&st.s!==9}}
+ function mark(){var on=TX.querySelector('.ay.on');if(on)on.classList.remove('on');if(!pos)return;var e=TX.querySelector('.ay[data-a="'+pos.a+'"]');if(!e)return;e.classList.add('on');
+  var r=e.getBoundingClientRect(),top=window.innerHeight*0.38;if(r.top<top||r.bottom>window.innerHeight-20)window.scrollBy({top:r.top-top,behavior:'smooth'})}
+ function status(){if(!pos){ST.textContent='اضغط تشغيل، أو اضغط أي آية لتبدأ منها.';BAR.style.width='0';return}
+  var tot=st.t-st.f+1,i=pos.a-st.f;ST.innerHTML='سورة <b>'+HZN[st.s-1]+'</b> — '+(pos.bas?'البسملة':'الآية <b>'+an(pos.a)+'</b> ('+an(i+1)+' من '+an(tot)+')')+(st.k>1&&!pos.bas?' · التكرار <b>'+an(pos.rep)+'</b> من '+an(st.k):'')+(+st.l!==1?' · الدورة '+an(pos.loop)+(+st.l?' من '+an(st.l):''):'');
+  BAR.style.width=Math.round((i+(pos.rep-1)/st.k)/tot*100)+'%'}
+ function icon(){PL.innerHTML='<svg><use href="#i-'+(playing?'pause':'play')+'"/></svg>';PL.setAttribute('aria-label',playing?'إيقاف مؤقت':'تشغيل')}
+ function lock(on){try{if(on&&navigator.wakeLock&&!wl)navigator.wakeLock.request('screen').then(function(w){wl=w;w.addEventListener('release',function(){wl=null})}).catch(function(){});if(!on&&wl){wl.release();wl=null}}catch(e){}}
+ function media(){if(!('mediaSession' in navigator)||!pos)return;try{navigator.mediaSession.metadata=new MediaMetadata({title:'سورة '+HZN[st.s-1]+(pos.bas?'':' — آية '+pos.a),artist:RC[st.r][1],album:'رفيق الحفظ — دار خادم القرآن'})}catch(e){}}
+ function playPos(){clearTimeout(tm);if(!pos)return;var a=pos.bas?[1,1]:[st.s,pos.a];au.src=src(a[0],a[1]);au.playbackRate=+st.v;
+  au.play().then(function(){playing=true;icon();lock(true)}).catch(function(){playing=false;icon();ST.textContent='تعذّر تشغيل الصوت. تحقّق من الاتصال ثم اضغط تشغيل.'});
+  mark();status();media();var n=peek();if(n)pre.src=n.bas?src(1,1):src(st.s,n.a)}
+ function step(p){var n={loop:p.loop,a:p.a,rep:p.rep,bas:false};
+  if(p.bas)return {loop:p.loop,a:p.a,rep:1,bas:false};
+  if(p.rep<st.k){n.rep++;return n}
+  if(p.a<st.t){n.a++;n.rep=1;return n}
+  if(+st.l===0||p.loop<+st.l){var f=first();f.loop=p.loop+1;return f}
+  return null}
+ function peek(){return pos?step(pos):null}
+ au.addEventListener('ended',function(){if(!playing)return;var wait=(!pos.bas&&+st.g)?(au.duration||3)*(+st.g)/(+st.v)*1000:250;
+  tm=setTimeout(function(){var n=step(pos);if(!n){playing=false;icon();lock(false);pos=null;mark();status();ST.innerHTML='أتممت المقطع، بارك الله فيك. اضغط <b>اختبر نفسك</b> وسمّع الآيات من حفظك.';BAR.style.width='100%';return}pos=n;playPos()},wait)});
+ au.addEventListener('error',function(){if(playing){playing=false;icon();ST.textContent='تعذّر تحميل التلاوة. تحقّق من الاتصال، أو اختر قارئًا آخر.'}});
+ function toggle(){if(playing){playing=false;clearTimeout(tm);au.pause();icon();lock(false);return}
+  if(!pos)pos=first();if(au.src&&au.paused&&au.currentTime>0&&!au.ended){au.play().then(function(){playing=true;icon();lock(true)}).catch(function(){})}else playPos()}
+ function jump(a){pos={loop:pos?pos.loop:1,a:a,rep:1,bas:false};playPos()}
+ PL.onclick=toggle;
+ $('hzNext').onclick=function(){var a=pos?pos.a:st.f-1;if(pos&&pos.bas)a=st.f-1;if(a<st.t)jump(a+1)};
+ $('hzPrev').onclick=function(){var a=pos?pos.a:st.f+1;if(a>st.f)jump(a-1);else jump(st.f)};
+ TX.addEventListener('click',function(e){var y=e.target.closest('.ay');if(!y)return;if(TX.classList.contains('test')&&!y.classList.contains('show')){y.classList.add('show');return}jump(+y.dataset.a)});
+ $('hzTest').onclick=function(){var on=TX.classList.toggle('test');this.setAttribute('aria-pressed',on);TX.querySelectorAll('.ay.show').forEach(function(y){y.classList.remove('show')});
+  if(on)ST.innerHTML='تظهر أول كلمة من كل آية. سمّع الآية من حفظك، ثم اضغطها لترى صوابك.'};
+ if('mediaSession' in navigator){try{navigator.mediaSession.setActionHandler('play',toggle);navigator.mediaSession.setActionHandler('pause',toggle);navigator.mediaSession.setActionHandler('nexttrack',$('hzNext').onclick);navigator.mediaSession.setActionHandler('previoustrack',$('hzPrev').onclick)}catch(e){}}
+ function stop(){playing=false;clearTimeout(tm);au.pause();icon();lock(false);pos=null;status()}
+ function read(){st.s=+S.value;st.f=+F.value;st.t=+T.value;st.r=+R.value;st.k=+K.value;st.l=+L.value;st.g=+G.value;st.v=+V.value}
+ S.onchange=function(){st.s=+S.value;st.f=1;st.t=HZC[st.s-1];toForm();save();stop();render()};
+ [F,T].forEach(function(e){e.onchange=function(){read();clamp();toForm();save();stop();render()}});
+ [R,K,L,G,V].forEach(function(e){e.onchange=function(){read();save();if(e===V)au.playbackRate=+st.v;status()}});
+ function link(){return 'https://dar-khadim.pages.dev/#hifz-'+[st.s,st.f,st.t,st.r,st.k,st.l,st.g].join('-')}
+ function hw(){return 'واجب الحفظ من دار خادم القرآن الكريم 📖\nسورة '+HZN[st.s-1]+' من الآية '+st.f+' إلى الآية '+st.t+'\nاستمع وكرّر كل آية '+(st.k===1?'مرة':st.k===2?'مرتين':st.k+' مرات')+' بصوت '+RC[st.r][1].split(' — ')[0]+':\n'+link()}
+ $('hzWa').onclick=function(){window.open('https://wa.me/?text='+encodeURIComponent(hw()),'_blank','noopener')};
+ $('hzCopy').onclick=function(){var b=this,t=link();(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.lastChild.textContent='تم النسخ'},function(){prompt('انسخ الرابط:',t)});setTimeout(function(){b.lastChild.textContent='نسخ الرابط'},2000)};
+ var ready=false;var MO=$('hzMore');if(MO&&window.matchMedia('(min-width:901px)').matches)MO.open=true;
+ window.hifzOpen=function(h){var m=/^hifz-(\d+)-(\d+)-(\d+)(?:-(\d+))?(?:-(\d+))?(?:-(\d+))?(?:-([\d.]+))?/.exec(h);
+  if(m&&+m[1]>=1&&+m[1]<=114){st.s=+m[1];st.f=+m[2];st.t=+m[3];if(m[4]!=null&&RC[+m[4]])st.r=+m[4];if(m[5])st.k=+m[5];if(m[6]!=null)st.l=+m[6];if(m[7]!=null)st.g=+m[7];clamp();save();stop();ready=false}
+  if(!ready){ready=true;clamp();toForm();render()}};
+ if((location.hash||'').indexOf('#hifz')===0)window.hifzOpen(location.hash.slice(1));
+})();
 </script>
 <script src="https://uddat-albahith.pages.dev/visits.js" defer></script>
 <script src="https://uddat-albahith.pages.dev/site-kit.js" data-site="dar" defer></script>
