@@ -14,12 +14,15 @@ var EXEC='%s',FAST_UI=1;
   /* السرعة (الإصدار 39): كل طلب إلى Google يأخذ نحو 3 ثوانٍ مهما صغر، فـ:
      1) الطلبات التي تخرج في اللحظة نفسها تُدمج في طلب واحد؛ 2) شاشة القراءة التي فُتحت قبل ثوانٍ تظهر فورًا من ذاكرة الصفحة (لا تُحفظ على الجهاز)،
      وأي حفظ يمسح هذه الذاكرة. والإعدادان يأتيان من لوحة التحكم مع كل رد. */
-  var OPT={batch:true,memo:15},Q=[],QT=null,MEMO={},NOBATCH=false;
+  var OPT={batch:true,memo:15,api:''},Q=[],QT=null,MEMO={},NOBATCH=false;
   /* الإصدار 40: إن كان النظام أحدث من هذا التطبيق يظهر للإدارة شريط تنبيه مرة واحدة */
   var VERW=false;function verCheck(v){if(VERW||!v||typeof UI_VER==='undefined'||+v<=+UI_VER)return;try{if(!(window.isAdmin&&isAdmin()))return}catch(e){return}VERW=true;
     var d=document.createElement('div');d.style.cssText='position:fixed;bottom:0;left:0;right:0;z-index:99;background:#7a4b00;color:#fff;padding:.55rem .9rem;font-size:.9rem;text-align:center';
     d.innerHTML='⚠️ التطبيق السريع أقدم من النظام ('+v+' ← '+UI_VER+'). ارفعوا ملف Index.html الجديد إلى GitHub (مجلد src) فيتحدّث وحده. <b style="cursor:pointer;margin-inline-start:.6rem" onclick="this.parentNode.remove()">✕</b>';document.body.appendChild(d)}
-  function post(body){return fetch(EXEC,{method:'POST',body:JSON.stringify(body),redirect:'follow',cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json()}).then(function(j){if(j&&j.opts){OPT=j.opts;verCheck(j.opts.ver)}return j})}
+  /* الإصدار 41: إن ضُبط «رابط الخادم السريع» تذهب الطلبات إليه، وإن تعطل نرجع إلى النظام المعتاد وحدنا */
+  try{var _a=localStorage.getItem('dk_api');if(_a&&/^https:\\/\\//.test(_a))OPT.api=_a}catch(e){}
+  function send(url,body){return fetch(url,{method:'POST',body:JSON.stringify(body),redirect:'follow',cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json()})}
+  function post(body){var u=OPT.api||EXEC;return (u===EXEC?send(EXEC,body):send(u,body).catch(function(){return send(EXEC,body)})).then(function(j){if(j&&j.opts){var a=j.opts.api||'';OPT=j.opts;OPT.api=a;try{if(a)localStorage.setItem('dk_api',a);else localStorage.removeItem('dk_api')}catch(e){}verCheck(j.opts.ver)}return j})}
   function isRead(fn){var W=window.WRITE_RE,SV=window.SAVE_FN||'';if(W&&W.test(fn))return false;if(SV.indexOf(' '+fn+' ')>=0)return false;
     return !/Logout|Login|Public|Verify|Pledge|Sign|Submit|Act$|Set|Mark|Upd|Train|Export|Report|Send|Req|Decide|Save|Add|Del|Clear|Pay|Count|Move|Close|Open|Ack|Reply|Fix|Undo|Promote|Publish|Accept|Match|Paper|Bulk|Archive|Day/.test(fn)}
   function flush(){QT=null;var q=Q;Q=[];if(!q.length)return;
