@@ -1,0 +1,27 @@
+# يبني التطبيق السريع (app/) من ملف النظام src/Index.html تلقائيًّا
+# يكفي رفع Index.html الجديد إلى مجلد src من موقع GitHub، ثم ينشره Cloudflare وحده على dar-khadim.pages.dev
+name: بناء التطبيق السريع
+on:
+  push:
+    branches: [main]
+    paths: ['src/Index.html', 'tools/**']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: بناء app/index.html
+        run: python tools/make_app.py src/Index.html app/index.html
+      - name: تحديث ذاكرة التطبيق حتى يأخذ الجوال النسخة الجديدة
+        run: sed -i "s/var C='dar-app-[^']*'/var C='dar-app-r${GITHUB_RUN_NUMBER}'/" app/sw.js
+      - name: حفظ النتيجة
+        run: |
+          git config user.name "dar-builder"
+          git config user.email "actions@users.noreply.github.com"
+          git add app/index.html app/sw.js
+          git diff --cached --quiet || (git commit -m "بناء التطبيق آليًّا من src/Index.html" && git push)

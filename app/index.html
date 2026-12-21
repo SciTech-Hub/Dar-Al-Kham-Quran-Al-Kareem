@@ -279,7 +279,11 @@ var EXEC='https://script.google.com/macros/s/AKfycbxJ5RZ6JxcAOplRYYtbemvGg6_9vnz
      1) الطلبات التي تخرج في اللحظة نفسها تُدمج في طلب واحد؛ 2) شاشة القراءة التي فُتحت قبل ثوانٍ تظهر فورًا من ذاكرة الصفحة (لا تُحفظ على الجهاز)،
      وأي حفظ يمسح هذه الذاكرة. والإعدادان يأتيان من لوحة التحكم مع كل رد. */
   var OPT={batch:true,memo:15},Q=[],QT=null,MEMO={},NOBATCH=false;
-  function post(body){return fetch(EXEC,{method:'POST',body:JSON.stringify(body),redirect:'follow',cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json()}).then(function(j){if(j&&j.opts)OPT=j.opts;return j})}
+  /* الإصدار 40: إن كان النظام أحدث من هذا التطبيق يظهر للإدارة شريط تنبيه مرة واحدة */
+  var VERW=false;function verCheck(v){if(VERW||!v||typeof UI_VER==='undefined'||+v<=+UI_VER)return;try{if(!(window.isAdmin&&isAdmin()))return}catch(e){return}VERW=true;
+    var d=document.createElement('div');d.style.cssText='position:fixed;bottom:0;left:0;right:0;z-index:99;background:#7a4b00;color:#fff;padding:.55rem .9rem;font-size:.9rem;text-align:center';
+    d.innerHTML='⚠️ التطبيق السريع أقدم من النظام ('+v+' ← '+UI_VER+'). ارفعوا ملف Index.html الجديد إلى GitHub (مجلد src) فيتحدّث وحده. <b style="cursor:pointer;margin-inline-start:.6rem" onclick="this.parentNode.remove()">✕</b>';document.body.appendChild(d)}
+  function post(body){return fetch(EXEC,{method:'POST',body:JSON.stringify(body),redirect:'follow',cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json()}).then(function(j){if(j&&j.opts){OPT=j.opts;verCheck(j.opts.ver)}return j})}
   function isRead(fn){var W=window.WRITE_RE,SV=window.SAVE_FN||'';if(W&&W.test(fn))return false;if(SV.indexOf(' '+fn+' ')>=0)return false;
     return !/Logout|Login|Public|Verify|Pledge|Sign|Submit|Act$|Set|Mark|Upd|Train|Export|Report|Send|Req|Decide|Save|Add|Del|Clear|Pay|Count|Move|Close|Open|Ack|Reply|Fix|Undo|Promote|Publish|Accept|Match|Paper|Bulk|Archive|Day/.test(fn)}
   function flush(){QT=null;var q=Q;Q=[];if(!q.length)return;
@@ -1066,7 +1070,10 @@ var GUIDE_X=[
  {k:'x_toggles',w:function(){return isAdmin()},t:'التشغيل والإيقاف من لوحة التحكم',d:'كل ميزة جديدة لها مفتاح في «لوحة التحكم ← الإعدادات العامة».',s:['متابعة الحفظ اليومية: اختياري / مطلوب / لا.','خصم الإخوة: اكتبي مثل «2:10، 3:15» لتفعيله، وامسحيه لإيقافه.','أقل طول لرمز الإدارة والسكرتارية: 4 أو 5 أو 6.','فترات الإجازة، واشتراك وأجر شهر الإجازة.','الإعلانات: روابط المجموعات، ومن يعتمد، والإعلانات الآلية.','الفروع، والعملة، ومراحل الطالب الذي يتابع نفسه، وبرنامج الارتقاء.']},
  {k:'x_owner',w:function(){return isOwner()},t:'للمالك: رفع إصدار جديد',d:'',s:['من محرر Apps Script: الصقي Code.gs وIndex.html الجديدين واحفظي.','نشر ← إدارة عمليات النشر ← تعديل ← «إصدار جديد» ← نشر.','اختاري الدالة upgradeSystem ثم «تشغيل» مرة واحدة: تعيد المهام التلقائية وتضيف الأعمدة والإعدادات الجديدة.','افتحي «فحص النظام» للتأكد أن لا شيء أحمر.']}
 ];
+/* الإصدار 40: رقم إصدار الواجهة؛ التطبيق السريع يقارنه برقم النظام فينبّه الإدارة إن كان أقدم */
+var UI_VER='40';
 var WHATSNEW=[
+ [function(){return isAdmin()},'🔄 التطبيق السريع يتحدّث وحده: يكفي رفع ملف Index.html إلى GitHub (مجلد src)، فيُبنى التطبيق ويُنشر على dar-khadim.pages.dev خلال دقائق. وإن كان التطبيق أقدم من النظام يظهر للإدارة شريط تنبيه. 📌 حدّثتَ النظام إلى 41 ونسيتَ GitHub: يظهر «التطبيق أقدم من النظام (41 ← 40)».'],
  [function(){return isAdmin()||canMoney()},'🔗 كل الروابط التي يرسلها النظام (متابعة ولي الأمر، الكفالة، التسجيل، رابط الفريق) صارت تفتح التطبيق السريع dar-khadim.pages.dev بدل الرابط الطويل البطيء. 📌 رابط متابعة ولي الأمر يبدأ الآن بـ https://dar-khadim.pages.dev/app/?p=parent. ويُغيَّر من الإعدادات «رابط الواجهة السريعة» (المادة 127).'],
  [function(){return true},'🚀 التطبيق أسرع: الدخول وفتح الرئيسية صارا طلبًا واحدًا بدل طلبين، والشاشات التي تُفتح معًا تُرسل إلى Google مرة واحدة، والشاشة التي فتحتِها قبل ثوانٍ تظهر فورًا. 📌 تفتحين «الخزنة» ثم ترجعين إليها بعد 10 ثوانٍ: تظهر في الحال؛ وإن سجّلتِ دفعة بينهما تُحمَّل من جديد. (المادة 127، ويُضبط من الإعدادات)'],
  [function(){return true},'⚡ «الواجهة السريعة»: النظام نفسه برابط جديد يفتح فورًا ويُثبَّت على الجوال كتطبيق (dar-khadim.pages.dev/app). البيانات نفسها في جدول الدار، والرابط القديم يبقى يعمل. وتُطفأ من الإعدادات «الواجهة السريعة».'],
