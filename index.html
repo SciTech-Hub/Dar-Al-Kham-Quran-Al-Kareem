@@ -134,7 +134,7 @@ section{padding:4.5rem 0}
 
 /* الآية */
 .ayah{padding:4rem 0;background:var(--green-deep);color:var(--on-green);text-align:center}
-.ayah blockquote{font-family:var(--head);font-size:clamp(1.7rem,4vw,2.5rem);line-height:1.9;color:var(--on-green)}
+.ayah blockquote{font-family:var(--head);font-size:clamp(1.55rem,4vw,2.5rem);line-height:1.9;color:var(--on-green);text-wrap:balance;max-width:28ch;margin-inline:auto}
 .ayah cite{display:block;font-style:normal;margin-top:.5rem;opacity:.85;font-size:.95rem}
 
 
@@ -290,6 +290,13 @@ section{padding:4.5rem 0}
 .pwrap .center h3{margin-bottom:.2rem}
 .foot ul.social{display:flex;flex-wrap:wrap;gap:.6rem}
 @media (max-width:700px){.ttabs{width:100%;display:grid;grid-template-columns:repeat(3,1fr);border-radius:16px;gap:.3rem}.ttabs button{flex-direction:column;gap:.15rem;padding:.5rem .3rem;font-size:.86rem;white-space:normal;border-radius:12px;line-height:1.4}footer{padding-bottom:6rem}.hz-demo{font-size:1.35rem}.tpanel{padding:1rem .8rem}.tpanel .prayer{gap:.5rem}.tpanel .prayer .pt{padding:.75rem .3rem}.tpanel .prayer .pt span{font-size:1.05rem;white-space:nowrap}}
+/* لا تنقسم الآية أو الحديث القصير بين سطرين، والطويل يتوزع على الأسطر بالتساوي */
+.qt{white-space:nowrap}
+.qt-b{text-wrap:balance}
+h1,h2,h3,.lead,.slogan,blockquote,.copy{text-wrap:balance}
+.hz-text .tail{white-space:nowrap}
+@media (max-width:600px){.hz-text{text-align:right;word-spacing:.05em}}
+.copy .copy-h{display:block;margin-top:.2rem}
 /* معرض أكبر */
 .car-track img{object-fit:cover}
 .carousel.small{max-width:560px}
@@ -1161,7 +1168,7 @@ img[data-zoom]{cursor:zoom-in}
         </ul>
       </div>
     </div>
-    <p class="copy">© 2026 دار خادم القرآن الكريم. «خيركم من تعلّم القرآن وعلّمه»<span class="visits" data-visits="dar" hidden></span></p>
+    <p class="copy">© 2026 دار خادم القرآن الكريم.<span class="copy-h">«خيركم من تعلّم القرآن وعلّمه»</span><span class="visits" data-visits="dar" hidden></span></p>
   </div>
 </footer>
 
@@ -1314,7 +1321,7 @@ img[data-zoom]{cursor:zoom-in}
    Q.forEach(function(q,i){var pg=pageOf(q.s,q.a);
     if(q.s!==cur){cur=q.s;if(st.m==='p'||i===0)h+='<span class="sname">سورة '+HZN[q.s-1]+'</span>';if(q.a===1&&q.s!==1&&q.s!==9)h+='<span class="bsm">'+BSM+'</span>'}
     if(st.m==='p'&&pg!==lastPg){if(lastPg)h+='<span class="pgsep">الصفحة '+an(pg)+'</span>';lastPg=pg}
-    var w=cache[q.s][q.a-1].split(' '),first=w.shift();h+='<span class="ay" data-i="'+i+'"><span class="w1">'+first+'</span> <span class="rest">'+w.join(' ')+'</span> <span class="n">﴿'+an(q.a)+'﴾</span></span> '});
+    var w=cache[q.s][q.a-1].split(' '),first=w.shift(),last=w.length?w.pop():'';h+='<span class="ay" data-i="'+i+'"><span class="w1'+(last?'':' tail')+'">'+first+(last?'':' <span class="n">﴿'+an(q.a)+'﴾</span>')+'</span>'+(last?' <span class="rest">'+w.join(' ')+(w.length?' ':'')+'<span class="tail">'+last+' <span class="n">﴿'+an(q.a)+'﴾</span></span></span>':'')+'</span> '});
    TX.innerHTML=h;mark()}).catch(function(){TX.innerHTML='<p class="empty center">تعذّر تحميل الآيات. تحقّق من الاتصال ثم أعد المحاولة.</p>'})}
  function src(s,a){return 'https://everyayah.com/data/'+RC[st.r][0]+'/'+pad(s)+pad(a)+'.mp3'}
  function needBas(i){var q=Q[i];return q&&q.a===1&&q.s!==1&&q.s!==9}
@@ -1375,6 +1382,16 @@ img[data-zoom]{cursor:zoom-in}
  function sel(t){tabs.forEach(function(b){var on=b===t;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;document.getElementById(b.getAttribute('aria-controls')).hidden=!on})}
  tabs.forEach(function(b,i){b.addEventListener('click',function(){sel(b)});b.addEventListener('keydown',function(e){var d=e.key==='ArrowLeft'?1:e.key==='ArrowRight'?-1:0;if(!d)return;var n=tabs[(i+d+tabs.length)%tabs.length];sel(n);n.focus()})});
  sel(tabs[0])})();
+</script>
+<script>
+/* الآيات والأحاديث القصيرة لا تنقسم بين سطرين */
+(function(){var RE=/([﴿«][^﴾»\n]{1,70}[﴾»])/;var SK={SCRIPT:1,STYLE:1,TEXTAREA:1,INPUT:1};
+ function run(root){var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),a=[],n;while((n=w.nextNode()))a.push(n);
+  a.forEach(function(t){var p=t.parentNode;if(!p||SK[p.nodeName]||p.closest('.qt,.qt-b,.hz-text,blockquote,svg'))return;var m=RE.exec(t.nodeValue);if(!m)return;
+   var q=m[1],sp=document.createElement('span');sp.className=q.length<=36?'qt':'qt-b';sp.textContent=q;var after=t.splitText(m.index);after.nodeValue=after.nodeValue.slice(q.length);p.insertBefore(sp,after);run(p)})}
+ function go(){run(document.body)}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+ var tm;new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(function(){var b=document.getElementById('articleView');if(b)run(b)},60)}).observe(document.body,{childList:true,subtree:true});
+})();
 </script>
 <script src="https://uddat-albahith.pages.dev/visits.js" defer></script>
 <script src="https://uddat-albahith.pages.dev/site-kit.js" data-site="dar" defer></script>
