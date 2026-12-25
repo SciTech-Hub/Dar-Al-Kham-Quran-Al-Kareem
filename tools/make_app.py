@@ -16,7 +16,13 @@ var EXEC='%s',FAST_UI=1;
      وأي حفظ يمسح هذه الذاكرة. والإعدادان يأتيان من لوحة التحكم مع كل رد. */
   var OPT={batch:true,memo:15,api:''},Q=[],QT=null,MEMO={},NOBATCH=false;
   /* الإصدار 40: إن كان النظام أحدث من هذا التطبيق يظهر للإدارة شريط تنبيه مرة واحدة */
-  var VERW=false;function verCheck(v){if(VERW||!v||typeof UI_VER==='undefined'||+v<=+UI_VER)return;try{if(!(window.isAdmin&&isAdmin()))return}catch(e){return}VERW=true;
+  var VERW=false;function verCheck(v){if(VERW||!v||typeof UI_VER==='undefined'||+v<=+UI_VER)return;
+    /* الإصدار 46: قبل التنبيه نجرّب تحديث التطبيق نفسه مرة واحدة (قد تكون النسخة القديمة من ذاكرة الجوال فقط) */
+    var fk='dk_upd_'+v;try{if(!sessionStorage.getItem(fk)){sessionStorage.setItem(fk,'1');VERW=true;var done=function(){location.reload()};
+      var p1=(window.caches&&caches.keys)?caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k)}))}):Promise.resolve();
+      var p2=(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations)?navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.update()}))}):Promise.resolve();
+      Promise.all([p1,p2]).then(done,done);return}}catch(e){}
+    try{if(!(window.isAdmin&&isAdmin()))return}catch(e){return}VERW=true;
     var d=document.createElement('div');d.style.cssText='position:fixed;bottom:0;left:0;right:0;z-index:99;background:#7a4b00;color:#fff;padding:.55rem .9rem;font-size:.9rem;text-align:center';
     d.innerHTML='⚠️ التطبيق السريع أقدم من النظام ('+v+' ← '+UI_VER+'). ارفعوا ملف Index.html الجديد إلى GitHub (مجلد src) فيتحدّث وحده. <b style="cursor:pointer;margin-inline-start:.6rem" onclick="this.parentNode.remove()">✕</b>';document.body.appendChild(d)}
   /* الإصدار 41: إن ضُبط «رابط الخادم السريع» تذهب الطلبات إليه، وإن تعطل نرجع إلى النظام المعتاد وحدنا */
