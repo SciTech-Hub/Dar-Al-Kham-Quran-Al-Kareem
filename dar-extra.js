@@ -152,15 +152,8 @@
   var tpd = $('tp-daily'); new MutationObserver(function () { if (!tpd.hidden && !tpd._r) { tpd._r = 1; render(); } }).observe(tpd, { attributes: true, attributeFilter: ['hidden'] });
 
   // ============ الأذكار والسبحة ============
-  var AZ = [['6093', 3, 'صباحاً ومساءً'], ['6082', 3, 'صباحاً ومساءً: الإخلاص والفلق والناس'], ['5503', 1, 'صباحاً ومساءً'], ['3008', 1, 'في المساء'], ['5516', 100, 'في اليوم']];
-  var AZK = 'dar_adhkar_' + new Date().toISOString().slice(0, 10), done = {}; try { done = JSON.parse(localStorage.getItem(AZK) || '{}'); } catch (e) {}
   function buzz(ms) { if (navigator.vibrate) try { navigator.vibrate(ms); } catch (e) {} }
-  function azRender() {
-    (HD ? Promise.resolve(HD) : fetch('data/verified.json').then(function (r) { return r.json(); }).then(function (j) { HD = j; return j; })).then(function (j) {
-      $('azList').innerHTML = AZ.map(function (z) { var h = j[z[0]], n = done[z[0]] || 0; return '<button type="button" class="dx-azi' + (n >= z[1] ? ' done' : '') + '" data-az="' + z[0] + '"><p>' + esc(h.t) + '</p><span class="m"><span>' + esc(z[2]) + ' · ' + esc(h.by) + ' · ' + esc(h.g) + ' · <a href="' + esc(h.u) + '" target="_blank" rel="noopener">المصدر</a></span><span class="c">' + an(Math.min(n, z[1])) + ' / ' + an(z[1]) + '</span></span></button>'; }).join('');
-    });
-  }
-  $('azList').addEventListener('click', function (e) { if (e.target.closest('a')) return; var b = e.target.closest('[data-az]'); if (!b) return; var id = b.dataset.az, z = AZ.filter(function (x) { return x[0] === id; })[0]; done[id] = Math.min((done[id] || 0) + 1, z[1]); buzz(done[id] >= z[1] ? [60, 40, 60] : 20); try { localStorage.setItem(AZK, JSON.stringify(done)); } catch (e) {} azRender(); });
+  (function () { var hr = new Date().getHours(), ev = hr >= 14 || hr < 3, a = $('azNow'); if (a) { a.href = ev ? 'adhkar-masa' : 'adhkar-sabah'; a.textContent = ev ? 'ابدأ أذكار المساء الآن' : 'ابدأ أذكار الصباح الآن'; } })();
   var SB = { p: 0, n: 100, c: 0, tot: 0 }; try { var s2 = JSON.parse(localStorage.getItem('dar_sebha') || 'null'); if (s2) SB = s2; } catch (e) {}
   $('sbP').selectedIndex = SB.p; $('sbN').value = SB.n;
   function sbShow() { $('sbC').textContent = an(SB.c); $('sbB').classList.toggle('done', SB.n > 0 && SB.c >= SB.n); $('sbL').textContent = SB.n > 0 && SB.c >= SB.n ? 'أتممت ' + an(SB.n) + '، تقبّل الله' : $('sbP').value; $('sbTot').textContent = 'مجموع تسبيحك على هذا الجهاز: ' + an(SB.tot); try { localStorage.setItem('dar_sebha', JSON.stringify(SB)); } catch (e) {} }
@@ -168,7 +161,6 @@
   $('sbR').onclick = function () { SB.c = 0; sbShow(); };
   $('sbP').onchange = function () { SB.p = $('sbP').selectedIndex; SB.c = 0; sbShow(); }; $('sbN').onchange = function () { SB.n = +$('sbN').value; SB.c = 0; sbShow(); };
   sbShow();
-  var tpa = $('tp-adhkar'); new MutationObserver(function () { if (!tpa.hidden && !tpa._r) { tpa._r = 1; font(); azRender(); } }).observe(tpa, { attributes: true, attributeFilter: ['hidden'] });
 
   // ============ اتجاه القبلة ============
   var K = [21.422487, 39.826206], qb = null;

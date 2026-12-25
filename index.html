@@ -286,9 +286,10 @@ section{padding:4.5rem 0}
 .dx-tabs2{display:inline-flex;gap:.3rem;background:var(--tint);padding:.3rem;border-radius:999px;margin:.6rem 0}.dx-tabs2 button{border:0;background:transparent;font:inherit;font-weight:700;padding:.45rem 1rem;border-radius:999px;cursor:pointer;color:var(--ink)}.dx-tabs2 button.on{background:var(--green);color:var(--on-green)}
 .dx-card{display:block;width:min(100%,420px);height:auto;border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.18);margin:.6rem 0}.dx-src{font-size:.9rem;opacity:.85}
 .dx-split{align-items:start}.dx-bead{display:grid;place-items:center;align-content:center;width:min(78vw,260px);aspect-ratio:1;margin:1rem auto;border-radius:50%;border:0;cursor:pointer;background:radial-gradient(circle at 35% 30%,#2b7a55,var(--green));color:#fff;box-shadow:0 14px 34px rgba(15,63,42,.35),inset 0 -8px 20px rgba(0,0,0,.2);font:inherit;user-select:none;-webkit-tap-highlight-color:transparent;transition:transform .08s}.dx-bead:active{transform:scale(.97)}.dx-bead span{font-size:3.4rem;font-weight:800;line-height:1}.dx-bead small{opacity:.85;margin-top:.4rem}.dx-bead.done{background:radial-gradient(circle at 35% 30%,#d6ac4f,var(--gold))}
+.dx-azg{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:.6rem;margin-top:1.2rem}.dx-azt{display:flex;flex-direction:column;gap:.2rem;padding:.8rem 1rem;border:1px solid var(--line);border-radius:16px;background:var(--bg);color:inherit;text-decoration:none}.dx-azt b{font-size:1rem}.dx-azt small{color:var(--muted)}.dx-azt:hover{border-color:var(--green)}.dx-seb{max-width:420px;margin:auto}.dx-seb .dx-row{justify-content:center}
 .dx-az{display:flex;flex-direction:column;gap:.7rem}.dx-azi{border:1px solid var(--line);border-radius:16px;padding:.9rem 1rem;cursor:pointer;background:var(--bg);text-align:right;font:inherit;color:inherit}.dx-azi p{font-family:'Amiri',serif;font-size:1.12rem;line-height:2}.dx-azi .m{display:flex;gap:.5rem;align-items:center;justify-content:space-between;font-size:.85rem;margin-top:.4rem;flex-wrap:wrap}.dx-azi .c{background:var(--green);color:var(--on-green);border-radius:999px;padding:.15rem .7rem;font-weight:800}.dx-azi.done{opacity:.6}.dx-azi.done .c{background:var(--gold)}
 .dx-comp{position:relative;width:min(80vw,280px);aspect-ratio:1;margin:1rem auto}.dx-rose{position:absolute;inset:0;border-radius:50%;border:3px solid var(--gold);background:radial-gradient(circle,var(--bg) 55%,var(--tint));transition:transform .25s linear}.dx-rose span{position:absolute;font-weight:800;color:var(--green)}.dx-rose .n{top:6px;left:50%;transform:translateX(-50%);color:#b42318}.dx-rose .s{bottom:6px;left:50%;transform:translateX(-50%)}.dx-rose .e{right:8px;top:50%;transform:translateY(-50%)}.dx-rose .w{left:8px;top:50%;transform:translateY(-50%)}.dx-kaaba{position:absolute;inset:0;display:flex;justify-content:center;transform-origin:center}.dx-kaaba svg{width:44px;height:44px;margin-top:22px;color:var(--ink)}.dx-needle{position:absolute;left:50%;top:8%;bottom:50%;width:4px;margin-left:-2px;background:linear-gradient(var(--gold),transparent);border-radius:4px}
-@media (max-width:700px){.ttabs{grid-template-columns:repeat(4,1fr)!important}.dx-split{grid-template-columns:1fr}}
+@media (max-width:700px){.ttabs{grid-template-columns:repeat(3,1fr)!important}.dx-split{grid-template-columns:1fr}}
 .tpanel{background:var(--bg);border:1px solid var(--line);border-radius:22px;padding:clamp(1.2rem,3vw,2rem)}
 .tpanel h3{font-size:clamp(1.45rem,3vw,1.9rem);margin-bottom:.4rem}
 .checks{list-style:none;display:grid;gap:.4rem;margin:1rem 0 1.2rem}
@@ -770,7 +771,8 @@ img[data-zoom]{cursor:zoom-in}
         <button type="button" role="tab" id="tt-prayer" aria-controls="tp-prayer" aria-selected="false"><svg><use href="#i-clock"/></svg>مواقيت الصلاة</button>
         <button type="button" role="tab" id="tt-tasmee" aria-controls="tp-tasmee" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>سمّع بصوتك</button>
         <button type="button" role="tab" id="tt-daily" aria-controls="tp-daily" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h7"/></svg>آية وحديث اليوم</button>
-        <button type="button" role="tab" id="tt-adhkar" aria-controls="tp-adhkar" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="18" cy="9" r="2"/><circle cx="18" cy="15" r="2"/><circle cx="12" cy="19" r="2"/><circle cx="6" cy="15" r="2"/><circle cx="6" cy="9" r="2"/></svg>الأذكار والسبحة</button>
+        <button type="button" role="tab" id="tt-adhkar" aria-controls="tp-adhkar" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5zM4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>أذكار المسلم</button>
+        <button type="button" role="tab" id="tt-sebha" aria-controls="tp-sebha" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="18" cy="9" r="2"/><circle cx="18" cy="15" r="2"/><circle cx="12" cy="19" r="2"/><circle cx="6" cy="15" r="2"/><circle cx="6" cy="9" r="2"/></svg>السبحة</button>
         <button type="button" role="tab" id="tt-qibla" aria-controls="tp-qibla" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg>اتجاه القبلة</button>
       </div>
       <div class="tpanel" role="tabpanel" id="tp-hifz" aria-labelledby="tt-hifz">
@@ -824,21 +826,19 @@ img[data-zoom]{cursor:zoom-in}
         <div class="dx-acts"><button type="button" class="btn btn-green" id="dyShare">شارك البطاقة</button><button type="button" class="btn btn-ghost" id="dySave">نزّل الصورة</button><button type="button" class="btn btn-ghost" id="dyPrev">السابق</button><button type="button" class="btn btn-ghost" id="dyNext">التالي</button></div>
       </div>
       <div class="tpanel" role="tabpanel" id="tp-adhkar" aria-labelledby="tt-adhkar" hidden>
-        <div class="split dx-split">
-          <div>
+        <div class="center"><h3>أذكار المسلم</h3>
+        <p class="measure">أذكار الصباح والمساء وبعد الصلاة والنوم وسائر اليوم، ١٩٥ ذكراً بنصوصها الصحيحة وتشكيلها، مع العدد والفضل والمصدر، وعدّاد يحفظ تقدّمك.</p>
+        <div class="dx-acts" style="justify-content:center"><a class="btn btn-green" id="azNow" href="adhkar-sabah">ابدأ أذكار الصباح الآن</a><a class="btn btn-ghost" href="adhkar">كل الأقسام</a></div></div>
+        <div class="dx-azg"><a class="dx-azt" href="adhkar-sabah"><b>أذكار الصباح</b><small>٢٤ ذكراً</small></a><a class="dx-azt" href="adhkar-masa"><b>أذكار المساء</b><small>٢٢ ذكراً</small></a><a class="dx-azt" href="adhkar-salah"><b>أذكار بعد الصلاة</b><small>١١ ذكراً</small></a><a class="dx-azt" href="adhkar-istiqadh"><b>أذكار الاستيقاظ</b><small>ذكران</small></a><a class="dx-azt" href="adhkar-nawm"><b>أذكار النوم</b><small>٧ أذكار</small></a><a class="dx-azt" href="adhkar-adhan"><b>أذكار الأذان</b><small>٣ أذكار</small></a><a class="dx-azt" href="adhkar-bayt"><b>المنزل والمسجد والخلاء</b><small>٥ أذكار</small></a><a class="dx-azt" href="adhkar-taam"><b>الطعام والصيام</b><small>٥ أذكار</small></a><a class="dx-azt" href="adhkar-safar"><b>السفر والركوب</b><small>٥ أذكار</small></a><a class="dx-azt" href="adhkar-jaw"><b>المطر والريح والهلال</b><small>٧ أذكار</small></a><a class="dx-azt" href="adhkar-karb"><b>الكرب والشدة والغضب</b><small>٥ أذكار</small></a><a class="dx-azt" href="adhkar-tasbih"><b>التسبيح وفضل الذكر</b><small>٢٥ ذكراً</small></a><a class="dx-azt" href="adhkar-qdua"><b>أدعية من القرآن</b><small>٢١ ذكراً</small></a><a class="dx-azt" href="adhkar-dua"><b>أدعية مأثورة</b><small>٤٤ ذكراً</small></a><a class="dx-azt" href="adhkar-mutafarriq"><b>أذكار متفرقة</b><small>٩ أذكار</small></a></div>
+      </div>
+      <div class="tpanel" role="tabpanel" id="tp-sebha" aria-labelledby="tt-sebha" hidden>
+        <div class="center dx-seb">
             <h3>السبحة</h3>
             <div class="dx-row"><label>الذكر <select id="sbP"><option>سُبْحَانَ اللَّهِ</option><option>الْحَمْدُ لِلَّهِ</option><option>اللَّهُ أَكْبَرُ</option><option>لَا إِلَهَ إِلَّا اللَّهُ</option><option>سُبْحَانَ اللَّهِ وَبِحَمْدِهِ</option><option>أَسْتَغْفِرُ اللَّهَ</option><option>اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ</option></select></label>
               <label>العدد <select id="sbN"><option value="33">33</option><option value="100" selected>100</option><option value="1000">1000</option><option value="0">مفتوح</option></select></label></div>
             <button type="button" class="dx-bead" id="sbB" aria-label="سبّح"><span id="sbC">0</span><small id="sbL">اضغط في أي مكان من الدائرة</small></button>
             <div class="dx-acts" style="justify-content:center"><button type="button" class="btn btn-ghost" id="sbR">صفّر العداد</button></div>
             <p class="dx-note center" id="sbTot"></p>
-          </div>
-          <div>
-            <h3>أذكار الصباح والمساء</h3>
-            <p class="measure" style="font-size:.95em">من الأحاديث الصحيحة بنصها، مع درجتها ومصدرها. اضغط البطاقة عند كل مرة تقولها.</p>
-            <div class="dx-acts"><a class="btn btn-green" href="adhkar.html">افتح «أذكار المسلم» كاملة: ١١ قسماً و١٣٥ ذكراً</a></div>
-            <div id="azList" class="dx-az"></div>
-          </div>
         </div>
       </div>
       <div class="tpanel" role="tabpanel" id="tp-qibla" aria-labelledby="tt-qibla" hidden>
@@ -1212,7 +1212,7 @@ img[data-zoom]{cursor:zoom-in}
       </div>
       <div>
         <h4>روابط</h4>
-        <ul>
+        <ul><li><a href="adhkar-sabah">أذكار الصباح</a></li><li><a href="adhkar-masa">أذكار المساء</a></li><li><a href="adhkar">أذكار المسلم</a></li>
           <li><a href="#about">من نحن</a></li>
           <li><a href="#programs">البرامج</a></li>
           <li><a href="#course">دورة المعلمات</a></li>

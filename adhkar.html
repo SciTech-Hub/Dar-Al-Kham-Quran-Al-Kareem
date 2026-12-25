@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>أذكار المسلم: الصباح والمساء والنوم والأدعية | دار خادم القرآن الكريم</title>
-<meta name="description" content="أذكار الصباح والمساء والنوم والمنزل والطعام والسفر والأدعية المأثورة، بنصوص الأحاديث الصحيحة ودرجتها ومصدرها، مع عدّاد لكل ذكر وتقدّم القسم. من دار خادم القرآن الكريم بأخميم.">
+<title>أذكار المسلم كاملة: أذكار الصباح والمساء وبعد الصلاة والنوم | دار خادم القرآن الكريم</title>
+<meta name="description" content="أذكار المسلم كاملة مكتوبة بالتشكيل: أذكار الصباح والمساء وبعد الصلاة والنوم والاستيقاظ والأذان، وأدعية من القرآن والسنة — ١٩٥ ذكراً بنصوص صحيحة مع الفضل والمصدر وعدّاد لكل ذكر.">
 <link rel="icon" href="logo.webp">
 <meta name="theme-color" content="#124a34">
 <link rel="canonical" href="https://dar-khadim.pages.dev/adhkar">
@@ -57,10 +57,19 @@ h1{font-family:'Amiri',serif;font-size:1.9rem;color:var(--green);display:flex;al
 .row:last-child{border:0}
 .sw{position:relative;width:48px;height:28px;flex:none}.sw input{opacity:0;width:0;height:0}.sw span{position:absolute;inset:0;background:var(--line);border-radius:99px;transition:.2s}.sw span:before{content:'';position:absolute;width:22px;height:22px;top:3px;right:3px;background:#fff;border-radius:50%;transition:.2s}.sw input:checked+span{background:var(--green)}.sw input:checked+span:before{transform:translateX(-20px)}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(22px + env(safe-area-inset-bottom));background:var(--green);color:#fff;padding:10px 18px;border-radius:14px;font-weight:700;z-index:60}
+.fadl{margin:0 18px 10px;padding:8px 12px;border-radius:12px;background:var(--tint);font-size:.9rem;line-height:1.9;color:var(--ink)}.fadl b{color:var(--gold)}
+.secs a{flex:none;display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 14px;font-weight:600;font-size:.92rem;white-space:nowrap;text-decoration:none}
+.secs a.on{background:var(--green);border-color:var(--green);color:#fff}.secs a svg{width:18px;height:18px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:6px 0 18px}
+.tile{display:flex;flex-direction:column;gap:6px;padding:14px;border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.04)}
+.tile svg{width:26px;height:26px;color:var(--green)}.tile b{font-size:1rem}.tile small{color:var(--muted)}
+.tile.big{grid-column:1/-1;flex-direction:row;align-items:center;background:var(--green);color:#fff;border-color:var(--green)}.tile.big svg{color:#fff;width:34px;height:34px}.tile.big small{color:#e6f2ea}
+.intro{font-size:.95rem;color:var(--muted);margin-bottom:12px}
+.crumb{font-size:.85rem;color:var(--muted);margin-bottom:6px}.crumb a{color:var(--muted)}
 footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px}
 </style>
 </head>
-<body>
+<body data-sec="">
 <header>
   <div class="top">
     <a href="./"><img src="logo.webp" alt="دار خادم القرآن"></a>
@@ -68,22 +77,21 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px}
     <button class="ib" id="fav" title="المفضلة" aria-label="المفضلة"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.4-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.6-9.5 9-9.5 9z"/></svg></button>
     <button class="ib" id="set" title="الإعدادات" aria-label="الإعدادات"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg></button>
   </div>
-  <nav class="secs" id="secs" aria-label="أقسام الأذكار"></nav>
+  <nav class="secs" id="secs" aria-label="أقسام الأذكار"><a href="adhkar" class="on">كل الأقسام</a><a href="adhkar-sabah">أذكار الصباح</a><a href="adhkar-masa">أذكار المساء</a><a href="adhkar-salah">أذكار بعد الصلاة</a><a href="adhkar-istiqadh">أذكار الاستيقاظ</a><a href="adhkar-nawm">أذكار النوم</a><a href="adhkar-adhan">أذكار الأذان</a><a href="adhkar-bayt">المنزل والمسجد والخلاء</a><a href="adhkar-taam">الطعام والصيام</a><a href="adhkar-safar">السفر والركوب</a><a href="adhkar-jaw">المطر والريح والهلال</a><a href="adhkar-karb">الكرب والشدة والغضب</a><a href="adhkar-tasbih">التسبيح وفضل الذكر</a><a href="adhkar-qdua">أدعية من القرآن</a><a href="adhkar-dua">أدعية مأثورة</a><a href="adhkar-mutafarriq">أذكار متفرقة</a></nav>
   <div class="prog"><i id="pg"></i></div>
 </header>
 <main>
-  <h1 id="h1"></h1>
-  <p class="sub" id="sub"></p>
-  <div id="list"></div>
+  <!--PRE--><h1 id="h1">أذكار المسلم</h1><p class="sub" id="sub">١٥ قسماً و١٩٥ ذكراً بنصوصها الصحيحة وفضلها ومصدرها.</p><div id="list"><p class="intro">أذكار الصباح والمساء وبعد الصلاة والنوم والاستيقاظ والأذان والمنزل والطعام والسفر، وأدعية من القرآن والسنة، منقولة بنصها وتشكيلها من مصادر موثوقة، مع عدّاد لكل ذكر يحفظ تقدّمك اليوم.</p><div class="tiles"><a class="tile" href="adhkar-sabah"><b>أذكار الصباح</b><small>٢٤ ذكراً</small></a><a class="tile" href="adhkar-masa"><b>أذكار المساء</b><small>٢٢ ذكراً</small></a><a class="tile" href="adhkar-salah"><b>أذكار بعد الصلاة</b><small>١١ ذكراً</small></a><a class="tile" href="adhkar-istiqadh"><b>أذكار الاستيقاظ</b><small>ذكران</small></a><a class="tile" href="adhkar-nawm"><b>أذكار النوم</b><small>٧ أذكار</small></a><a class="tile" href="adhkar-adhan"><b>أذكار الأذان</b><small>٣ أذكار</small></a><a class="tile" href="adhkar-bayt"><b>المنزل والمسجد والخلاء</b><small>٥ أذكار</small></a><a class="tile" href="adhkar-taam"><b>الطعام والصيام</b><small>٥ أذكار</small></a><a class="tile" href="adhkar-safar"><b>السفر والركوب</b><small>٥ أذكار</small></a><a class="tile" href="adhkar-jaw"><b>المطر والريح والهلال</b><small>٧ أذكار</small></a><a class="tile" href="adhkar-karb"><b>الكرب والشدة والغضب</b><small>٥ أذكار</small></a><a class="tile" href="adhkar-tasbih"><b>التسبيح وفضل الذكر</b><small>٢٥ ذكراً</small></a><a class="tile" href="adhkar-qdua"><b>أدعية من القرآن</b><small>٢١ ذكراً</small></a><a class="tile" href="adhkar-dua"><b>أدعية مأثورة</b><small>٤٤ ذكراً</small></a><a class="tile" href="adhkar-mutafarriq"><b>أذكار متفرقة</b><small>٩ أذكار</small></a></div></div><!--/PRE-->
 </main>
 <footer>نصوص الأحاديث ودرجاتها منقولة كما هي من <a href="https://hadeethenc.com/ar/home" target="_blank" rel="noopener">موسوعة الأحاديث النبوية</a>، ونص المصحف برواية حفص. · <a href="./">دار خادم القرآن الكريم</a><span data-visits="dar" hidden style="display:block;margin-top:6px"></span></footer>
 <script>
 const $ = id => document.getElementById(id);
+const CN = n => n === 1 ? 'ذكر واحد' : n === 2 ? 'ذكران' : n <= 10 ? AR(n) + ' أذكار' : AR(n) + ' ذكراً';
 const AR = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
 const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const IC = { sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>', moon: '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>', bed: '<path d="M2 18V6M2 12h20v6M22 18v-4a4 4 0 0 0-4-4h-7v4"/><circle cx="7" cy="10" r="2"/>', home: '<path d="M3 11l9-8 9 8M5 10v10h14V10"/>', food: '<path d="M4 3v8a3 3 0 0 0 6 0V3M7 3v18M17 21V3c-2 0-4 3-4 7h4"/>', car: '<path d="M5 17h14v-5l-2-5H7l-2 5zM7 17v2M17 17v2"/><circle cx="8" cy="13" r="1"/><circle cx="16" cy="13" r="1"/>', rain: '<path d="M7 16a5 5 0 1 1 1-9.9A6 6 0 0 1 20 9a4 4 0 0 1-1 7.9M8 19l-1 2M12 19l-1 2M16 19l-1 2"/>', hands: '<path d="M7 11V5a2 2 0 0 1 4 0v6M11 9V4a2 2 0 0 1 4 0v7M15 8a2 2 0 0 1 4 0v5a8 8 0 0 1-8 8 7 7 0 0 1-6-3l-2-4a2 2 0 0 1 3-2l2 2"/>', beads: '<circle cx="12" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="18" cy="15" r="2"/><circle cx="12" cy="19" r="2"/><circle cx="6" cy="15" r="2"/><circle cx="6" cy="8" r="2"/>', chat: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>', star: '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>', heart: '<path d="M12 21s-7-4.4-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.6-9.5 9-9.5 9z"/>' };
+const IC = { mosque: '<path d="M3 21h18M5 21v-8h14v8M12 3c-3 2-4 4-4 6h8c0-2-1-4-4-6zM10 21v-4a2 2 0 0 1 4 0v4"/>', sunrise: '<path d="M17 18a5 5 0 0 0-10 0M12 2v7M4.2 10.2l1.4 1.4M1 18h2M21 18h2M18.4 11.6l1.4-1.4M23 22H1M8 6l4-4 4 4"/>', bell: '<path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/>', book: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5zM4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>', sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>', moon: '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>', bed: '<path d="M2 18V6M2 12h20v6M22 18v-4a4 4 0 0 0-4-4h-7v4"/><circle cx="7" cy="10" r="2"/>', home: '<path d="M3 11l9-8 9 8M5 10v10h14V10"/>', food: '<path d="M4 3v8a3 3 0 0 0 6 0V3M7 3v18M17 21V3c-2 0-4 3-4 7h4"/>', car: '<path d="M5 17h14v-5l-2-5H7l-2 5zM7 17v2M17 17v2"/><circle cx="8" cy="13" r="1"/><circle cx="16" cy="13" r="1"/>', rain: '<path d="M7 16a5 5 0 1 1 1-9.9A6 6 0 0 1 20 9a4 4 0 0 1-1 7.9M8 19l-1 2M12 19l-1 2M16 19l-1 2"/>', hands: '<path d="M7 11V5a2 2 0 0 1 4 0v6M11 9V4a2 2 0 0 1 4 0v7M15 8a2 2 0 0 1 4 0v5a8 8 0 0 1-8 8 7 7 0 0 1-6-3l-2-4a2 2 0 0 1 3-2l2 2"/>', beads: '<circle cx="12" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="18" cy="15" r="2"/><circle cx="12" cy="19" r="2"/><circle cx="6" cy="15" r="2"/><circle cx="6" cy="8" r="2"/>', chat: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>', star: '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>', heart: '<path d="M12 21s-7-4.4-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.6-9.5 9-9.5 9z"/>' };
 const svg = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${IC[k] || IC.star}</svg>`;
-let DATA = [], cur = 'sabah';
+const SEC = document.body.dataset.sec || ''; let DATA = [], cur = SEC || 'hub';
 const day = () => new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
 let ST = { d: day(), c: {} }; try { const s = JSON.parse(localStorage.getItem('adh_state') || 'null'); if (s && s.d === day()) ST = s; } catch (e) {}
 let FAV = []; try { FAV = JSON.parse(localStorage.getItem('adh_fav') || '[]'); } catch (e) {}
@@ -93,17 +101,22 @@ document.documentElement.style.setProperty('--fs', SET.fs);
 function toast(t) { let d = document.querySelector('.toast'); if (!d) { d = document.createElement('div'); d.className = 'toast'; document.body.appendChild(d); } d.textContent = t; clearTimeout(d._t); d._t = setTimeout(() => d.remove(), 2200); }
 const key = (s, it) => s + ':' + it.id;
 function section() { if (cur === 'fav') { const items = []; DATA.forEach(s => s.items.forEach(it => { if (FAV.includes(it.id) && !items.some(x => x.id === it.id)) items.push(it); })); return { id: 'fav', n: 'مفضّلتي', ic: 'heart', items }; } return DATA.find(s => s.id === cur) || DATA[0]; }
-function renderSecs() { $('secs').innerHTML = DATA.map(s => `<button class="${s.id === cur ? 'on' : ''}" data-s="${s.id}">${svg(s.ic)}${s.n}</button>`).join('') + `<button class="${cur === 'fav' ? 'on' : ''}" data-s="fav">${svg('heart')}مفضّلتي (${AR(FAV.length)})</button>`; const on = $('secs').querySelector('.on'); if (on) on.scrollIntoView({ inline: 'center', block: 'nearest' }); }
-$('secs').onclick = e => { const b = e.target.closest('[data-s]'); if (!b) return; cur = b.dataset.s; history.replaceState(null, '', '#' + cur); render(); scrollTo({ top: 0 }); };
+const url = id => 'adhkar-' + id;
+function renderSecs() { $('secs').innerHTML = `<a href="adhkar" class="${cur === 'hub' ? 'on' : ''}">${svg('star')}كل الأقسام</a>` + DATA.map(s => `<a class="${s.id === cur ? 'on' : ''}" href="${url(s.id)}">${svg(s.ic)}${s.n}</a>`).join('') + `<button class="${cur === 'fav' ? 'on' : ''}" data-s="fav">${svg('heart')}مفضّلتي (${AR(FAV.length)})</button>`; const on = $('secs').querySelector('.on'); if (on) on.scrollIntoView({ inline: 'center', block: 'nearest' }); }
+$('secs').onclick = e => { const b = e.target.closest('button[data-s]'); if (!b) return; cur = b.dataset.s; render(); scrollTo({ top: 0 }); };
+function hub() { const hr = new Date().getHours(), now = hr >= 14 || hr < 3 ? 'masa' : 'sabah', ns = DATA.find(s => s.id === now);
+  $('h1').innerHTML = svg('star').replace('<svg', '<svg width="30" height="30"') + 'أذكار المسلم'; $('sub').textContent = AR(DATA.length) + ' قسماً و' + AR(DATA.reduce((a, s) => a + s.items.length, 0)) + ' ذكراً بنصوصها الصحيحة وفضلها ومصدرها.'; $('pg').style.width = '0';
+  $('list').innerHTML = `<div class="tiles"><a class="tile big" href="${url(now)}">${svg(ns.ic)}<span><b>ابدأ ${ns.n} الآن</b><br><small>${CN(ns.items.length)} مع عدّاد لكل ذكر</small></span></a>` + DATA.map(s => `<a class="tile" href="${url(s.id)}">${svg(s.ic)}<b>${s.n}</b><small>${CN(s.items.length)}</small></a>`).join('') + `<a class="tile" href="./#dar-tools">${svg('beads')}<b>السبحة الإلكترونية</b><small>في أدوات الدار</small></a></div>`; renderSecs(); }
 function ring(n, of) { const r = 24, c = 2 * Math.PI * r, p = Math.min(1, n / of); return `<div class="ring"><svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="${r}" fill="none" stroke="var(--line)" stroke-width="5"/><circle cx="28" cy="28" r="${r}" fill="none" stroke="${p >= 1 ? 'var(--green)' : 'var(--gold)'}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c * (1 - p)}"/></svg><b>${p >= 1 ? '✓' : AR(of - n)}</b></div>`; }
 function render() {
+  if (cur === 'hub') return hub();
   renderSecs(); const s = section(); $('h1').innerHTML = svg(s.ic).replace('<svg', '<svg width="30" height="30"') + s.n;
   let done = 0; s.items.forEach(it => { if ((ST.c[key(s.id, it)] || 0) >= it.n) done++; });
-  $('sub').textContent = s.items.length ? `${AR(s.items.length)} ذكراً · أتممت ${AR(done)}. اضغط النص أو العدّاد عند كل مرة تقولها.` : 'اضغط القلب على أي ذكر لتجمعه هنا.';
+  $('sub').textContent = s.items.length ? `${CN(s.items.length)} · أتممت ${AR(done)}. اضغط النص أو العدّاد عند كل مرة تقولها.` : 'اضغط القلب على أي ذكر لتجمعه هنا.';
   $('pg').style.width = (s.items.length ? done / s.items.length * 100 : 0) + '%';
   $('list').innerHTML = s.items.map((it, i) => { const n = ST.c[key(s.id, it)] || 0, fin = n >= it.n, showMain = it.m && !SET.full;
     return `<article class="card ${fin ? 'done' : ''}" id="c${i}" data-i="${i}"><div class="txt ${it.k === 'q' ? 'q' : ''}" data-tap>${it.k === 'q' ? esc(it.t) : esc(showMain ? it.m : it.t)}</div>
-      ${it.note ? `<div class="meta">${esc(it.note)}</div>` : ''}
+      ${it.f ? `<div class="fadl"><b>فضله:</b> ${esc(it.f)}</div>` : ''}${it.note ? `<div class="meta">${esc(it.note)}</div>` : ''}
       ${it.k === 'h' && showMain ? `<div class="more">${esc(it.t)}</div>` : ''}
       <div class="meta">${esc(it.by)}${it.g ? ' · درجته: ' + esc(it.g) : ''} · <a href="${esc(it.u)}" target="_blank" rel="noopener">المصدر</a></div>
       <div class="bar"><button class="cnt" data-tap>${ring(n, it.n)}<span><b>${fin ? 'تم بحمد الله' : it.n > 1 ? 'التكرار ' + AR(it.n) + ' مرات' : 'مرة واحدة'}</b><br><small>${fin ? 'اضغط لإعادته' : n ? 'قرأت ' + AR(n) : 'اضغط عند كل مرة'}</small></span></button>
@@ -117,14 +130,14 @@ $('list').addEventListener('click', e => {
   const card = e.target.closest('.card'); if (!card || e.target.closest('a')) return; const s = section(), it = s.items[+card.dataset.i], k = key(s.id, it);
   if (e.target.closest('[data-more]')) { card.classList.toggle('open'); return; }
   if (e.target.closest('[data-fav]')) { const i = FAV.indexOf(it.id); if (i >= 0) FAV.splice(i, 1); else FAV.push(it.id); save(); render(); toast(i >= 0 ? 'أُزيل من المفضلة' : 'أُضيف إلى المفضلة'); return; }
-  if (e.target.closest('[data-share]')) { const txt = (it.k === 'q' ? it.t : it.m || it.t) + '\n\n' + it.by + (it.g ? ' (' + it.g + ')' : '') + '\n' + location.origin + location.pathname + '#' + s.id; if (navigator.share) navigator.share({ text: txt }).catch(() => {}); else { navigator.clipboard && navigator.clipboard.writeText(txt); toast('نُسخ الذكر'); } return; }
+  if (e.target.closest('[data-share]')) { const txt = (it.k === 'q' ? it.t : it.m || it.t) + '\n\n' + it.by + (it.g ? ' (' + it.g + ')' : '') + '\n' + location.origin + '/' + url(s.id === 'fav' ? 'sabah' : s.id); if (navigator.share) navigator.share({ text: txt }).catch(() => {}); else { navigator.clipboard && navigator.clipboard.writeText(txt); toast('نُسخ الذكر'); } return; }
   if (!e.target.closest('[data-tap]')) return;
   let n = ST.c[k] || 0; if (n >= it.n) n = 0; n++; ST.c[k] = n; save();
   if (SET.vib && navigator.vibrate) navigator.vibrate(n >= it.n ? [60, 40, 60] : 18);
   const y = card.getBoundingClientRect().top; render(); const nc = $('c' + card.dataset.i); if (nc) scrollBy(0, nc.getBoundingClientRect().top - y);
   if (n >= it.n && SET.auto) { const next = [...document.querySelectorAll('.card')].find(c => +c.dataset.i > +card.dataset.i && !c.classList.contains('done')); if (next) setTimeout(() => next.scrollIntoView({ behavior: 'smooth', block: 'center' }), 350); }
 });
-$('fav').onclick = () => { cur = 'fav'; render(); scrollTo({ top: 0 }); };
+$('fav').onclick = () => { cur = cur === 'fav' ? (SEC || 'hub') : 'fav'; render(); scrollTo({ top: 0 }); };
 $('set').onclick = () => {
   const o = document.createElement('div'); o.className = 'sheet';
   o.innerHTML = `<div><b style="font-size:1.1rem">الإعدادات</b>
@@ -140,8 +153,9 @@ $('set').onclick = () => {
   document.body.appendChild(o);
 };
 fetch('data/adhkar.json').then(r => r.json()).then(d => {
-  DATA = d; const h = location.hash.slice(1); const hr = new Date().getHours();
-  cur = DATA.some(s => s.id === h) || h === 'fav' ? h : (hr >= 14 || hr < 3 ? 'masa' : 'sabah'); render();
+  DATA = d; const h = location.hash.slice(1);
+  if (!SEC && DATA.some(s => s.id === h)) { location.replace(url(h)); return; }
+  cur = h === 'fav' ? 'fav' : (SEC || 'hub'); render();
 });
 </script>
 <script src="https://uddat-albahith.pages.dev/visits.js" defer></script>

@@ -3,4 +3,19 @@
   <url><loc>https://dar-khadim.pages.dev/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
   <url><loc>https://dar-khadim.pages.dev/privacy.html</loc><changefreq>yearly</changefreq></url>
   <url><loc>https://dar-khadim.pages.dev/adhkar</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://dar-khadim.pages.dev/adhkar-sabah</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://dar-khadim.pages.dev/adhkar-masa</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://dar-khadim.pages.dev/adhkar-salah</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://dar-khadim.pages.dev/adhkar-istiqadh</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://dar-khadim.pages.dev/adhkar-nawm</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://dar-khadim.pages.dev/adhkar-adhan</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://dar-khadim.pages.dev/adhkar-bayt</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://dar-khadim.pages.dev/adhkar-taam</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://dar-khadim.pages.dev/adhkar-safar</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://dar-khadim.pages.dev/adhkar-jaw</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://dar-khadim.pages.dev/adhkar-karb</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://dar-khadim.pages.dev/adhkar-tasbih</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://dar-khadim.pages.dev/adhkar-qdua</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://dar-khadim.pages.dev/adhkar-dua</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://dar-khadim.pages.dev/adhkar-mutafarriq</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
 </urlset>
