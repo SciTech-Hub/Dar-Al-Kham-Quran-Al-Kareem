@@ -105,7 +105,7 @@
   // ============ آية وحديث اليوم ============
   // آيات قائمة بمعناها (سورة، من آية، إلى آية) والنص يُقرأ من ملفات المصحف
   var AY = [[2, 152, 152], [2, 186, 186], [3, 139, 139], [13, 28, 28], [20, 114, 114], [39, 53, 53], [94, 5, 6], [65, 2, 3], [17, 9, 9], [29, 69, 69], [33, 41, 42], [49, 13, 13], [57, 4, 4], [2, 286, 286], [14, 7, 7], [16, 97, 97], [25, 63, 63], [31, 17, 17], [3, 200, 200], [8, 2, 2], [9, 40, 40], [10, 57, 58], [12, 87, 87], [18, 10, 10], [21, 87, 87], [23, 1, 2], [35, 29, 30], [54, 17, 17], [73, 4, 4], [96, 1, 5]];
-  var HD = null, HID = ['5913', '10113', '5383', '6275', '66227'];
+  var HD = null, HID = ['5913', '10113', '5383', '6275', '66227']; // ثم يُضاف كل حديث قصير في data/verified.json
   var mode = 'a', day = Math.floor((Date.now() + 3 * 3600e3) / 864e5), off = 0;
   function wrap(ctx, text, maxW) { var words = text.split(/\s+/), lines = [], cur = ''; words.forEach(function (w) { var t = cur ? cur + ' ' + w : w; if (ctx.measureText(t).width > maxW && cur) { lines.push(cur); cur = w; } else cur = t; }); if (cur) lines.push(cur); return lines; }
   function draw(title, body, ref, isQ) {
@@ -135,6 +135,7 @@
       } else {
         var load = HD ? Promise.resolve(HD) : fetch('data/verified.json').then(function (r) { return r.json(); }).then(function (j) { HD = j; return j; });
         load.then(function (j) {
+          Object.keys(j).forEach(function (k) { if (HID.indexOf(k) < 0 && j[k].t.length <= 230) HID.push(k); });
           var h = j[HID[((day + off) % HID.length + HID.length) % HID.length]];
           draw('حديث اليوم', h.t, h.by + ' · ' + h.g, false);
           $('dySrc').innerHTML = esc(h.by) + '، درجته: ' + esc(h.g) + '. <a href="' + esc(h.u) + '" target="_blank" rel="noopener">المصدر: موسوعة الأحاديث النبوية</a>';
