@@ -97,6 +97,9 @@
         }).catch(function () { $('tsSt').textContent = 'تعذر الاتصال. تأكد من الإنترنت.'; });
     }; fr.readAsDataURL(lastBlob);
   };
+  // رابط واجب من المعلمة: #tasmee=السورة-من-إلى يفتح التسميع على الآيات المطلوبة
+  var hm = location.hash.match(/tasmee=(\d+)-(\d+)-(\d+)/);
+  if (hm) { tsS.value = hm[1]; tsF.value = hm[2]; tsT.value = hm[3]; clampTs(); setTimeout(function () { var b = $('tt-tasmee'); if (b) { b.click(); $('dar-tools').scrollIntoView({ behavior: 'smooth' }); } }, 400); }
   prepare();
 
   // ============ آية وحديث اليوم ============
