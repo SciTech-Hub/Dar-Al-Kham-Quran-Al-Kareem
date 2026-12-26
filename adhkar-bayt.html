@@ -61,6 +61,7 @@ h1{font-family:'Amiri',serif;font-size:1.9rem;color:var(--green);display:flex;al
 .fadl{margin:0 18px 10px;padding:8px 12px;border-radius:12px;background:var(--tint);font-size:.9rem;line-height:1.9;color:var(--ink)}.fadl b{color:var(--gold)}
 .secs a{flex:none;display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 14px;font-weight:600;font-size:.92rem;white-space:nowrap;text-decoration:none}
 .secs a.on{background:var(--green);border-color:var(--green);color:#fff}.secs a svg{width:18px;height:18px}
+.srch input{width:100%;padding:12px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:inherit;font-size:1rem;margin-bottom:10px}#res .hit{display:flex;flex-direction:column;gap:2px;padding:10px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);text-decoration:none;margin-bottom:8px;line-height:1.9}#res .hit small{color:var(--green);font-weight:700}
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:6px 0 18px}
 .tile{display:flex;flex-direction:column;gap:6px;padding:14px;border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.04)}
 .tile svg{width:26px;height:26px;color:var(--green)}.tile b{font-size:1rem}.tile small{color:var(--muted)}
@@ -108,7 +109,12 @@ function renderSecs() { $('secs').innerHTML = `<a href="adhkar" class="${cur ===
 $('secs').onclick = e => { const b = e.target.closest('button[data-s]'); if (!b) return; cur = b.dataset.s; render(); scrollTo({ top: 0 }); };
 function hub() { const hr = new Date().getHours(), now = hr >= 14 || hr < 3 ? 'masa' : 'sabah', ns = DATA.find(s => s.id === now);
   $('h1').innerHTML = svg('star').replace('<svg', '<svg width="30" height="30"') + 'أذكار المسلم'; $('sub').textContent = AR(DATA.length) + ' قسماً و' + AR(DATA.reduce((a, s) => a + s.items.length, 0)) + ' ذكراً بنصوصها الصحيحة وفضلها ومصدرها.'; $('pg').style.width = '0';
-  $('list').innerHTML = `<div class="tiles"><a class="tile big" href="${url(now)}">${svg(ns.ic)}<span><b>ابدأ ${ns.n} الآن</b><br><small>${CN(ns.items.length)} مع عدّاد لكل ذكر</small></span></a>` + DATA.map(s => `<a class="tile" href="${url(s.id)}">${svg(s.ic)}<b>${s.n}</b><small>${CN(s.items.length)}</small></a>`).join('') + `<a class="tile" href="./#dar-tools">${svg('beads')}<b>السبحة الإلكترونية</b><small>في أدوات الدار</small></a></div>`; renderSecs(); }
+  $('list').innerHTML = `<div class="srch"><input id="q" type="search" placeholder="ابحث في كل الأذكار: اكتب كلمة مثل «الكرب» أو «النوم»" autocomplete="off"></div><div id="res"></div><div class="tiles"><a class="tile big" href="${url(now)}">${svg(ns.ic)}<span><b>ابدأ ${ns.n} الآن</b><br><small>${CN(ns.items.length)} مع عدّاد لكل ذكر</small></span></a>` + DATA.map(s => `<a class="tile" href="${url(s.id)}">${svg(s.ic)}<b>${s.n}</b><small>${CN(s.items.length)}</small></a>`).join('') + `<a class="tile" href="./#dar-tools">${svg('beads')}<b>السبحة الإلكترونية</b><small>في أدوات الدار</small></a></div>`; renderSecs(); $('q').oninput = search; }
+// بحث لا يتأثر بالتشكيل ولا بصور الألف والهاء والتاء المربوطة والياء
+const NZ = t => String(t).replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي').replace(/\s+/g, ' ');
+function search() { const q = NZ($('q').value.trim()); const box = $('res'); if (q.length < 2) { box.innerHTML = ''; return; } const out = [];
+  DATA.forEach(s => s.items.forEach((it, i) => { const txt = it.k === 'h' && it.m ? it.m : it.t, hay = NZ(txt + ' ' + (it.f || '') + ' ' + s.n); if (hay.includes(q)) out.push({ s, i, txt }); }));
+  box.innerHTML = out.length ? `<p class="sub">${AR(out.length)} نتيجة</p>` + out.slice(0, 40).map(r => `<a class="hit" href="${url(r.s.id)}#c${r.i}"><small>${r.s.n}</small><span>${esc(r.txt.length > 140 ? r.txt.slice(0, 140) + '…' : r.txt)}</span></a>`).join('') : '<p class="sub">لا نتائج. جرّب كلمة أقصر.</p>'; }
 function ring(n, of) { const r = 24, c = 2 * Math.PI * r, p = Math.min(1, n / of); return `<div class="ring"><svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="${r}" fill="none" stroke="var(--line)" stroke-width="5"/><circle cx="28" cy="28" r="${r}" fill="none" stroke="${p >= 1 ? 'var(--green)' : 'var(--gold)'}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c * (1 - p)}"/></svg><b>${p >= 1 ? '✓' : AR(of - n)}</b></div>`; }
 function render() {
   if (cur === 'hub') return hub();
@@ -157,7 +163,7 @@ $('set').onclick = () => {
 fetch('data/adhkar.json').then(r => r.json()).then(d => {
   DATA = d; const h = location.hash.slice(1);
   if (!SEC && DATA.some(s => s.id === h)) { location.replace(url(h)); return; }
-  cur = h === 'fav' ? 'fav' : (SEC || 'hub'); render();
+  cur = h === 'fav' ? 'fav' : (SEC || 'hub'); render(); if (/^c\d+$/.test(h)) setTimeout(() => { const el = document.getElementById(h); if (el) { el.scrollIntoView({ block: 'center' }); el.style.outline = '3px solid var(--gold)'; setTimeout(() => el.style.outline = '', 2500); } }, 150);
 });
 </script>
 <script src="https://uddat-albahith.pages.dev/visits.js" defer></script>
